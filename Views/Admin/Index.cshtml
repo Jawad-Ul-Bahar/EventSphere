@@ -1,0 +1,212 @@
+@model collage.Controllers.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<!-- Dashboard Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="bi bi-speedometer2 me-2"></i>Dashboard Overview</h3>
+            </div>
+            <div class="admin-card-body">
+                <p class="text-muted mb-0">Welcome to the EventSphere Admin Panel. Monitor and manage your college events platform.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-5">
+        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stats-card primary">
+            <div class="stats-icon">
+                <i class="bi bi-people"></i>
+                        </div>
+            <div class="stats-number">@Model.TotalUsers</div>
+            <div class="stats-label">Total Users</div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stats-card success">
+            <div class="stats-icon">
+                <i class="bi bi-calendar-event"></i>
+                        </div>
+            <div class="stats-number">@Model.TotalEvents</div>
+            <div class="stats-label">Total Events</div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stats-card warning">
+            <div class="stats-icon">
+                <i class="bi bi-clock"></i>
+                        </div>
+            <div class="stats-number">@Model.PendingEvents</div>
+            <div class="stats-label">Pending Events</div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stats-card info">
+            <div class="stats-icon">
+                <i class="bi bi-clipboard-check"></i>
+                        </div>
+            <div class="stats-number">@Model.TotalRegistrations</div>
+            <div class="stats-label">Total Registrations</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Events -->
+        <div class="col-lg-6 mb-4">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="bi bi-calendar-event me-2"></i>Recent Events</h3>
+                <a asp-action="Events" class="btn btn-primary btn-sm">View All</a>
+                </div>
+            <div class="admin-card-body">
+                    @if (Model.RecentEvents.Any())
+                    {
+                        @foreach (var eventItem in Model.RecentEvents)
+                        {
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="flex-shrink-0">
+                                <i class="bi bi-calendar-event text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <div class="fw-bold">@eventItem.Title</div>
+                                    <small class="text-muted">
+                                        @eventItem.Date.ToString("MMM dd, yyyy") - @eventItem.Organizer.FullName
+                                    </small>
+                                </div>
+                                <div class="flex-shrink-0">
+                                <span class="status-badge @(eventItem.IsApproved ? "approved" : "pending")">
+                                        @(eventItem.IsApproved ? "Approved" : "Pending")
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No recent events</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Users -->
+        <div class="col-lg-6 mb-4">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="bi bi-people me-2"></i>Recent Users</h3>
+                <a asp-action="Users" class="btn btn-primary btn-sm">View All</a>
+                </div>
+            <div class="admin-card-body">
+                    @if (Model.RecentUsers.Any())
+                    {
+                        @foreach (var user in Model.RecentUsers)
+                        {
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="flex-shrink-0">
+                                <i class="bi bi-person-circle text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <div class="fw-bold">@user.FullName</div>
+                                    <small class="text-muted">@user.Email</small>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <small class="text-muted">@user.CreatedAt.ToString("MMM dd")</small>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No recent users</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+<div class="quick-actions">
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-people"></i>
+                </div>
+        <div class="quick-action-title">Manage Users</div>
+        <div class="quick-action-description">View and manage user accounts</div>
+        <a asp-action="Users" class="btn btn-primary">Manage Users</a>
+                        </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-calendar-event"></i>
+                        </div>
+        <div class="quick-action-title">Manage Events</div>
+        <div class="quick-action-description">Approve and manage events</div>
+        <a asp-action="Events" class="btn btn-success">Manage Events</a>
+                        </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-shield-check"></i>
+                        </div>
+        <div class="quick-action-title">Moderate Feedback</div>
+        <div class="quick-action-description">Review and approve feedback</div>
+        <a asp-action="FeedbackManagement" class="btn btn-warning">Moderate</a>
+                        </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-graph-up"></i>
+                        </div>
+        <div class="quick-action-title">Feedback Reports</div>
+        <div class="quick-action-description">View analytics and reports</div>
+        <a asp-controller="Feedback" asp-action="Reports" class="btn btn-info">Reports</a>
+                        </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-shield-check"></i>
+                        </div>
+        <div class="quick-action-title">Manage Feedback</div>
+        <div class="quick-action-description">Comprehensive feedback management</div>
+        <a asp-action="FeedbackManagement" class="btn btn-warning">Manage</a>
+                        </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-images"></i>
+                        </div>
+        <div class="quick-action-title">Approve Photos</div>
+        <div class="quick-action-description">Review and approve uploaded photos</div>
+        <a asp-action="Gallery" class="btn btn-info">Approve Photos</a>
+                        </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-graph-up"></i>
+                        </div>
+        <div class="quick-action-title">View Reports</div>
+        <div class="quick-action-description">Analytics and statistics</div>
+        <a asp-action="Reports" class="btn btn-info">View Reports</a>
+                    </div>
+
+    <div class="quick-action-card">
+        <div class="quick-action-icon">
+            <i class="bi bi-plus-circle"></i>
+                </div>
+        <div class="quick-action-title">Create Event</div>
+        <div class="quick-action-description">Create a new event</div>
+        <a asp-controller="Events" asp-action="Create" class="btn btn-warning">Create Event</a>
+    </div>
+</div>
+

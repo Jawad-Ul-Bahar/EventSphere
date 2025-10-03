@@ -1,0 +1,232 @@
+@model IEnumerable<collage.Models.Photo>
+
+@{
+    ViewData["Title"] = "Approve Photos";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+            
+                </div>
+                <h4 class="page-title">Approve Photos</h4>
+                <p class="text-muted">Review and approve photos uploaded by organizers</p>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-images text-muted" style="font-size: 4rem;"></i>
+                        <h5 class="mt-3 text-muted">No Pending Photos</h5>
+                        <p class="text-muted">There are no photos waiting for approval at the moment.</p>
+                        <a href="/Media/Gallery" class="btn btn-primary">
+                            <i class="bi bi-images me-2"></i>View Gallery
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var photo in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100" id="photo-@photo.PhotoId">
+                        <div class="card-img-top position-relative">
+                            <img src="@photo.ImagePath" class="card-img-top" alt="@photo.Title" style="height: 250px; object-fit: cover;">
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-warning">
+                                    <i class="bi bi-clock me-1"></i>Pending
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">@photo.Title</h6>
+                            @if (!string.IsNullOrEmpty(photo.Description))
+                            {
+                                <p class="card-text text-muted small">@photo.Description</p>
+                            }
+                            
+                            <div class="row text-center mb-3">
+                                <div class="col-4">
+                                    <small class="text-muted d-block">Event</small>
+                                    <strong>@photo.Event.Title</strong>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-muted d-block">Uploader</small>
+                                    <strong>@photo.Uploader.FullName</strong>
+                                </div>
+                                <div class="col-4">
+                                    <small class="text-muted d-block">Date</small>
+                                    <strong>@photo.UploadedAt.ToString("MMM dd")</strong>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-file-image me-1"></i>@photo.FileName
+                                    <br>
+                                    <i class="bi bi-hdd me-1"></i>@((photo.FileSize / 1024.0 / 1024.0).ToString("F2")) MB
+                                </small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-grid gap-2">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-success btn-sm" onclick="approvePhoto(@photo.PhotoId)">
+                                        <i class="bi bi-check-circle me-1"></i>Approve
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="rejectPhoto(@photo.PhotoId)">
+                                        <i class="bi bi-x-circle me-1"></i>Reject
+                                    </button>
+                                </div>
+                                <a href="@photo.ImagePath" target="_blank" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-eye me-1"></i>View Full Size
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- Reject Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Reject Photo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Please provide a reason for rejecting this photo:</p>
+                <textarea class="form-control" id="rejectReason" rows="3" placeholder="Enter rejection reason..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmReject">Reject Photo</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentPhotoId = null;
+
+        function approvePhoto(photoId) {
+            if (confirm('Are you sure you want to approve this photo?')) {
+                const formData = new FormData();
+                formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+                fetch(`/Media/ApprovePhoto/${photoId}`, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Remove photo from view
+                        document.getElementById(`photo-${photoId}`).remove();
+                        
+                        // Show success message
+                        showAlert('success', data.message);
+                        
+                        // Check if no more photos
+                        setTimeout(() => {
+                            if (document.querySelectorAll('.card').length === 0) {
+                                location.reload();
+                            }
+                        }, 1000);
+                    } else {
+                        showAlert('danger', data.message);
+                    }
+                })
+                .catch(error => {
+                    showAlert('danger', 'An error occurred while approving the photo.');
+                });
+            }
+        }
+
+        function rejectPhoto(photoId) {
+            currentPhotoId = photoId;
+            document.getElementById('rejectReason').value = '';
+            new bootstrap.Modal(document.getElementById('rejectModal')).show();
+        }
+
+        document.getElementById('confirmReject').addEventListener('click', function() {
+            const reason = document.getElementById('rejectReason').value.trim();
+            
+            if (!reason) {
+                alert('Please provide a rejection reason.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('reason', reason);
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+            fetch(`/Media/RejectPhoto/${currentPhotoId}`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Remove photo from view
+                    document.getElementById(`photo-${currentPhotoId}`).remove();
+                    
+                    // Hide modal
+                    bootstrap.Modal.getInstance(document.getElementById('rejectModal')).hide();
+                    
+                    // Show success message
+                    showAlert('success', data.message);
+                    
+                    // Check if no more photos
+                    setTimeout(() => {
+                        if (document.querySelectorAll('.card').length === 0) {
+                            location.reload();
+                        }
+                    }, 1000);
+                } else {
+                    showAlert('danger', data.message);
+                }
+            })
+            .catch(error => {
+                showAlert('danger', 'An error occurred while rejecting the photo.');
+            });
+        });
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+    </script>
+}

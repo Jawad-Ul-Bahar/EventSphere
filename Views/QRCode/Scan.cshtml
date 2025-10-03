@@ -1,0 +1,613 @@
+@{
+    Layout = null; // Minimal one-page HTML without site layout/scripts
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple QR Scanner</title>
+    <style>
+        body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#f5f7fb; }
+        .wrap { max-width: 720px; margin: 32px auto; padding: 16px; }
+        .card { background:#fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.06); padding: 20px; }
+        h1 { font-size: 22px; margin: 0 0 12px; }
+        #reader { width: 100%; min-height: 340px; }
+        .status { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background:#eef6ff; color:#0b5ed7; }
+        .result { margin-top: 10px; font-family: Consolas, Menlo, monospace; word-break: break-all; }
+        .footer { margin-top: 16px; color:#6c757d; font-size: 13px; }
+        button { display:inline-block; padding:10px 14px; border:0; border-radius:8px; background:#0b5ed7; color:#fff; cursor:pointer; }
+        .btn-row { display:flex; gap:10px; margin-top:12px; }
+        
+        /* Beautiful Popup Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #0b5ed7 0%, #0d6efd 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .modal-header .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+        
+        .modal-header .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .success-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .success-icon .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .student-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+        }
+        
+        .info-value {
+            color: #212529;
+            font-size: 14px;
+            text-align: right;
+        }
+        
+        .event-info {
+            background: linear-gradient(135deg, #0b5ed7 0%, #0d6efd 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .event-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        
+        .event-info p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .btn-modal {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        
+        .btn-primary-modal {
+            background: #0b5ed7;
+            color: white;
+        }
+        
+        .btn-primary-modal:hover {
+            background: #0a58ca;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary-modal {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary-modal:hover {
+            background: #545b62;
+            transform: translateY(-1px);
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0b5ed7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @@keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <!-- Library is loaded dynamically in the script for reliability -->
+</head>
+<body>
+    <div class="wrap">
+        <div class="card">
+            <h1>QR Code Scanner</h1>
+            <div id="reader" style="position:relative; border-radius:12px; overflow:hidden; background:#000; min-height:340px;">
+                <video id="videoEl" playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+                <div style="position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;">
+                    <div style="width:240px;height:240px;border:3px solid #0b5ed7;border-radius:12px;box-shadow:0 0 0 2px rgba(11,94,215,.15);"></div>
+                            </div>
+                        </div>
+            <div class="status" id="status">Camera active - point a QR code at the frame</div>
+            <div class="result">Scanned value: <span id="qrText">-</span></div>
+            <div class="btn-row">
+                <button id="startBtn">Start</button>
+                <button id="stopBtn" style="background:#dc3545">Stop</button>
+                        </div>
+            <!-- Debug section commented out for production
+            <div class="btn-row">
+                <button id="runDiagnosticsBtn" style="background:#6c757d">Run Diagnostics</button>
+                <button id="copyDiagnosticsBtn" style="background:#198754">Copy Logs</button>
+            </div>
+            <div id="debugLog" style="margin-top:12px; max-height:240px; overflow:auto; background:#0f172a; color:#cbd5e1; padding:10px; border-radius:8px; font:12px/1.5 Consolas, Menlo, monospace"></div>
+            -->
+            <div class="footer">
+                Minimal, one-page scanner using html5-qrcode |
+                <a href="/QRCode/SimpleScan" style="color: #0b5ed7; text-decoration: none;">Try Simple Scanner</a>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Beautiful Popup Modal -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Attendance Marked Successfully!</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <div class="icon">✓</div>
+                </div>
+                <div id="modalContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-primary-modal" onclick="closeModal()">Continue Scanning</button>
+                <button class="btn-modal btn-secondary-modal" onclick="stopScanner(); closeModal();">Stop Scanner</button>
+                    </div>
+                </div>
+            </div>
+
+    <script>
+        // QR Scanner with multiple fallback strategies for maximum browser compatibility
+        let qrResult = "";
+        let detector = null;
+        let stream = null;
+        let scanning = false;
+        let scanMethod = 'none';
+        let jsQR = null;
+
+        function setStatus(text, ok) {
+            const el = document.getElementById('status');
+            el.textContent = text;
+            el.style.background = ok === true ? '#e9f7ef' : ok === false ? '#fdecea' : '#eef6ff';
+            el.style.color = ok === true ? '#0f5132' : ok === false ? '#842029' : '#0b5ed7';
+        }
+
+        // Method 1: Native BarcodeDetector API (Chrome 83+, Edge 83+)
+        async function ensureBarcodeDetector() {
+            if (!('BarcodeDetector' in window)) return null;
+            try {
+                const formats = await BarcodeDetector.getSupportedFormats();
+                if (formats && formats.includes('qr_code')) {
+                    return new BarcodeDetector({ formats: ['qr_code'] });
+                }
+            } catch (err) {
+                console.log('BarcodeDetector not available:', err);
+            }
+            return null;
+        }
+
+        // Method 2: jsQR library fallback (works in all browsers)
+        async function loadJsQR() {
+            if (window.jsQR) return window.jsQR;
+            
+            return new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+                script.onload = () => resolve(window.jsQR);
+                script.onerror = () => {
+                    console.log('jsQR CDN failed, trying alternative...');
+                    const altScript = document.createElement('script');
+                    altScript.src = 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.min.js';
+                    altScript.onload = () => resolve(window.jsQR);
+                    altScript.onerror = () => resolve(null);
+                    document.head.appendChild(altScript);
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        // Method 3: Canvas-based QR detection using jsQR
+        async function scanWithJsQR() {
+            if (!jsQR || !scanning) return;
+            
+            const video = document.getElementById('videoEl');
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth || video.clientWidth;
+            canvas.height = video.videoHeight || video.clientHeight;
+            
+            if (canvas.width === 0 || canvas.height === 0) {
+                requestAnimationFrame(scanWithJsQR);
+                return;
+            }
+            
+            try {
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+                
+                if (code) {
+                    onScanSuccess(code.data);
+                    return;
+                }
+            } catch (err) {
+                console.log('jsQR scan error:', err);
+            }
+            
+            requestAnimationFrame(scanWithJsQR);
+        }
+
+        // Method 4: Native BarcodeDetector scanning
+        async function scanWithBarcodeDetector() {
+            if (!detector || !scanning) return;
+            const video = document.getElementById('videoEl');
+            try {
+                const codes = await detector.detect(video);
+                if (codes && codes.length) {
+                    const txt = codes[0].rawValue || codes[0].displayValue || '';
+                    if (txt) { onScanSuccess(txt); return; }
+                }
+            } catch (err) {
+                console.log('BarcodeDetector scan error:', err);
+            }
+            requestAnimationFrame(scanWithBarcodeDetector);
+        }
+
+        async function startScanner() {
+            if (scanning) return;
+            
+            // Try to get camera access first
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { 
+                        facingMode: { ideal: 'environment' }, 
+                        width: { ideal: 1280 }, 
+                        height: { ideal: 720 } 
+                    },
+                    audio: false
+                });
+                
+                const video = document.getElementById('videoEl');
+                video.srcObject = stream;
+                await video.play();
+                scanning = true;
+                
+                // Try different scanning methods in order of preference
+                
+                // Method 1: Native BarcodeDetector
+                detector = await ensureBarcodeDetector();
+                if (detector) {
+                    scanMethod = 'barcodeDetector';
+                    setStatus('Camera active - using native QR detection');
+                    scanWithBarcodeDetector();
+                    return;
+                }
+                
+                // Method 2: jsQR library
+                jsQR = await loadJsQR();
+                if (jsQR) {
+                    scanMethod = 'jsQR';
+                    setStatus('Camera active - using jsQR library');
+                    scanWithJsQR();
+                    return;
+                }
+                
+                // Fallback: Manual input
+                scanMethod = 'manual';
+                setStatus('Camera active - QR detection not available. Please enter QR code manually below.');
+                showManualInput();
+                
+            } catch (err) {
+                console.error('Camera access error:', err);
+                setStatus('Unable to start camera: ' + (err && err.message ? err.message : err), false);
+                await stopScanner();
+            }
+        }
+
+        function showManualInput() {
+            const reader = document.getElementById('reader');
+            reader.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <h3>Manual QR Code Input</h3>
+                    <p>Camera access not available. Please enter the QR code data manually:</p>
+                    <input type="text" id="manualQRInput" placeholder="Enter QR code data here..." 
+                           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px;">
+                    <button onclick="processManualInput()" style="padding: 10px 20px; background: #0b5ed7; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        Process QR Code
+                    </button>
+                </div>
+            `;
+        }
+
+        function processManualInput() {
+            const input = document.getElementById('manualQRInput');
+            const value = input.value.trim();
+            if (value) {
+                onScanSuccess(value);
+            } else {
+                setStatus('Please enter a valid QR code data', false);
+            }
+        }
+
+        async function stopScanner() {
+            scanning = false;
+            try {
+                if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+            } catch {}
+            const video = document.getElementById('videoEl');
+            if (video) { try { video.pause(); video.srcObject = null; } catch {} }
+            
+            // Reset to original camera view if manual input was shown
+            if (scanMethod === 'manual') {
+                const reader = document.getElementById('reader');
+                reader.innerHTML = `
+                    <video id="videoEl" playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+                    <div style="position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;">
+                        <div style="width:240px;height:240px;border:3px solid #0b5ed7;border-radius:12px;box-shadow:0 0 0 2px rgba(11,94,215,.15);"></div>
+                    </div>
+                `;
+            }
+            
+            setStatus('Scanner stopped', null);
+        }
+
+        async function markAttendance(qrText) {
+            try {
+                setStatus('Processing QR code...', null);
+                showLoadingModal();
+                
+                const res = await fetch('/QRCode/ProcessQRCode', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `qrData=${encodeURIComponent(qrText)}`
+                });
+                const data = await res.json();
+                if (data.success) {
+                    setStatus(data.message, true);
+                    showSuccessModal(data);
+                } else {
+                    setStatus(data.message || 'Unable to mark attendance.', false);
+                    showErrorModal(data.message || 'Unable to mark attendance.');
+                }
+            } catch (err) {
+                console.error(err);
+                setStatus('Network error while marking attendance', false);
+                showErrorModal('Network error while marking attendance');
+            }
+        }
+
+        function showLoadingModal() {
+            const modal = document.getElementById('resultModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalTitle.textContent = 'Processing QR Code...';
+            modalContent.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div class="loading-spinner" style="margin: 0 auto 20px;"></div>
+                    <p style="color: #666; margin: 0;">Please wait while we process the attendance...</p>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        function showSuccessModal(data) {
+            const modal = document.getElementById('resultModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalTitle.textContent = 'Attendance Marked Successfully!';
+            modalContent.innerHTML = `
+                <div class="student-info">
+                    <div class="info-row">
+                        <span class="info-label">Student Name:</span>
+                        <span class="info-value">${data.studentName || 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Student ID:</span>
+                        <span class="info-value">${data.studentId ? String(data.studentId).substring(0, 8) + '...' : 'N/A'}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value">${data.studentEmail || 'N/A'}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Marked At:</span>
+                        <span class="info-value">${data.markedAt || new Date().toLocaleString()}</span>
+                    </div>
+                </div>
+                <div class="event-info">
+                    <h3>${data.eventTitle || 'Event'}</h3>
+                    <p><strong>Event ID:</strong> ${data.eventId || 'N/A'}</p>
+                    <p><strong>Registration ID:</strong> ${data.registrationId || 'N/A'}</p>
+                    <p><strong>Status:</strong> Confirmed</p>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        function showErrorModal(message) {
+            const modal = document.getElementById('resultModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalTitle.textContent = 'Error';
+            modalContent.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="width: 80px; height: 80px; background: #dc3545; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; color: white; margin-bottom: 15px;">✗</div>
+                    <p style="color: #dc3545; font-size: 16px; margin: 0;">${message}</p>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.remove('show');
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('resultModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function onScanSuccess(decodedText, decodedResult) {
+            if (qrResult === decodedText) return; // avoid duplicates
+            qrResult = decodedText;
+            console.log('QR Result:', qrResult);
+            document.getElementById('qrText').textContent = qrResult;
+            stopScanner();
+            markAttendance(qrResult);
+        }
+
+        function onScanFailure(error) {
+            // Ignore continuous decode errors to keep UI quiet
+        }
+
+        document.getElementById('startBtn').addEventListener('click', startScanner);
+        document.getElementById('stopBtn').addEventListener('click', stopScanner);
+        // Auto-start for convenience
+        startScanner();
+        // Cleanup on tab hide (avoid deprecated unload listeners)
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) stopScanner();
+        });
+        window.addEventListener('pagehide', stopScanner);
+    </script>
+    <!-- Debug scripts commented out for production
+    <script src="~/js/qr-scan-debug.js"></script>
+b    <script>window.qrDebug && window.qrDebug.attach({});</script>
+    -->
+</body>
+</html>

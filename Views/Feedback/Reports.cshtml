@@ -1,0 +1,284 @@
+@model collage.Controllers.FeedbackReportsViewModel
+@{
+    ViewData["Title"] = "Feedback Reports";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/Admin">Admin</a></li>
+                        <li class="breadcrumb-item active">Feedback Reports</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Feedback Reports & Analytics</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.TotalFeedbacks</h3>
+                            <p class="mb-0">Total Reviews</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-chat-dots fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.AverageRating.ToString("F1")</h3>
+                            <p class="mb-0">Average Rating</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-star-fill fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.TopRatedEvents.Count</h3>
+                            <p class="mb-0">Rated Events</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-calendar-event fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.RecentFeedbacks.Count</h3>
+                            <p class="mb-0">Recent Reviews</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-clock fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Rating Distribution -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Rating Distribution</h5>
+                </div>
+                <div class="card-body">
+                    @for (int i = 5; i >= 1; i--)
+                    {
+                        var count = Model.RatingDistribution.ContainsKey(i) ? Model.RatingDistribution[i] : 0;
+                        var percentage = Model.TotalFeedbacks > 0 ? (count * 100.0 / Model.TotalFeedbacks) : 0;
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="me-3">@i <i class="bi bi-star-fill text-warning"></i></span>
+                            <div class="progress flex-grow-1 me-3" style="height: 20px;">
+                                <div class="progress-bar bg-warning" style="width: @percentage%"></div>
+                            </div>
+                            <span class="fw-bold">@count</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Rated Events -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Top Rated Events</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.TopRatedEvents.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Rating</th>
+                                        <th>Reviews</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var eventRating in Model.TopRatedEvents.Take(10))
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div>
+                                                    <strong>@eventRating.Event.Title</strong>
+                                                    <br>
+                                                    <small class="text-muted">@eventRating.Event.Date.ToString("MMM dd, yyyy")</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="text-warning">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="bi bi-star @(i <= eventRating.AverageRating ? "fill" : "")"></i>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">@eventRating.AverageRating.ToString("F1")/5</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">@eventRating.TotalFeedbacks</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-calendar-x text-muted fa-2x mb-2"></i>
+                            <p class="text-muted">No rated events yet</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Feedbacks -->
+        <div class="col-md-8 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Recent Feedbacks</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentFeedbacks.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Participant</th>
+                                        <th>Rating</th>
+                                        <th>Comments</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var feedback in Model.RecentFeedbacks)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@feedback.Event.Title</strong>
+                                                <br>
+                                                <small class="text-muted">@feedback.Event.Date.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                            <td>
+                                                <strong>@(feedback.IsAnonymous ? "Anonymous" : feedback.Student.FullName)</strong>
+                                                <br>
+                                                <small class="text-muted">@feedback.Student.Email</small>
+                                            </td>
+                                            <td>
+                                                <div class="text-warning">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="bi bi-star @(i <= feedback.Rating ? "fill" : "")"></i>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">@feedback.Rating/5</small>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(feedback.Comments))
+                                                {
+                                                    <div class="comment-preview" style="max-width: 200px;">
+                                                        @(feedback.Comments.Length > 50 ? feedback.Comments.Substring(0, 50) + "..." : feedback.Comments)
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No comments</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <small>@feedback.SubmittedOn.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-chat-dots text-muted fa-2x mb-2"></i>
+                            <p class="text-muted">No feedback available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Statistics -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Monthly Statistics</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.MonthlyStats.Any())
+                    {
+                        @foreach (var stat in Model.MonthlyStats.Take(6))
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <strong>@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(stat.Month) @stat.Year</strong>
+                                    <br>
+                                    <small class="text-muted">@stat.Count reviews</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-warning">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="bi bi-star @(i <= stat.AverageRating ? "fill" : "")"></i>
+                                        }
+                                    </div>
+                                    <small class="text-muted">@stat.AverageRating.ToString("F1")/5</small>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-graph-up text-muted fa-2x mb-2"></i>
+                            <p class="text-muted">No monthly data available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

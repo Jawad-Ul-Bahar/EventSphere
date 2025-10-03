@@ -1,0 +1,194 @@
+@model List<collage.Models.Certificate>
+@{
+    ViewData["Title"] = "Certificate Management";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="bi bi-award me-2"></i>Certificate Management</h3>
+                </div>
+                <div class="admin-card-body">
+                    <p class="text-muted mb-4">Manage all certificates across the platform. You can approve, reject, or download certificates.</p>
+                    
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Event</th>
+                                        <th>Organizer</th>
+                                        <th>Issued Date</th>
+                                        <th>Fee Status</th>
+                                        <th>Certificate</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var certificate in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0">
+                                                        <i class="bi bi-person-circle text-primary" style="font-size: 1.5rem;"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-3">
+                                                        <div class="fw-bold">@certificate.Student.FullName</div>
+                                                        <small class="text-muted">@certificate.Student.Email</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="fw-bold">@certificate.Event.Title</div>
+                                                <small class="text-muted">@certificate.Event.Date.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                            <td>
+                                                <div class="fw-bold">@certificate.Event.Organizer.FullName</div>
+                                                <small class="text-muted">@certificate.Event.Organizer.Email</small>
+                                            </td>
+                                            <td>
+                                                @certificate.IssuedOn.ToString("MMM dd, yyyy")
+                                                <br>
+                                                <small class="text-muted">@certificate.IssuedOn.ToString("HH:mm")</small>
+                                            </td>
+                                            <td>
+                                                @if (certificate.Fee == "Paid")
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check-circle me-1"></i>Paid
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">
+                                                        <i class="bi bi-exclamation-circle me-1"></i>Unpaid
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(certificate.CertificateUrl))
+                                                {
+                                                    <span class="badge bg-info">
+                                                        <i class="bi bi-file-earmark-pdf me-1"></i>Available
+                                                    </span>
+                                                    @if (certificate.IsDownloaded)
+                                                    {
+                                                        <br>
+                                                        <small class="text-success">
+                                                            <i class="bi bi-download me-1"></i>Downloaded
+                                                        </small>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">
+                                                        <i class="bi bi-file-earmark-x me-1"></i>Not Available
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    @if (!string.IsNullOrEmpty(certificate.CertificateUrl))
+                                                    {
+                                                        <a href="@certificate.CertificateUrl" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                            <i class="bi bi-eye me-1"></i>View
+                                                        </a>
+                                                        <form asp-action="DownloadCertificate" method="post" class="d-inline">
+                                                            @Html.AntiForgeryToken()
+                                                            <input type="hidden" name="certificateId" value="@certificate.CertificateId" />
+                                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                                <i class="bi bi-download me-1"></i>Download
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                    
+                                                    <form asp-action="ApproveCertificate" method="post" class="d-inline">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="certificateId" value="@certificate.CertificateId" />
+                                                        <button type="submit" class="btn btn-sm btn-success">
+                                                            <i class="bi bi-check-circle me-1"></i>Approve
+                                                        </button>
+                                                    </form>
+                                                    
+                                                    <button type="button" class="btn btn-sm btn-danger" 
+                                                            onclick="rejectCertificate(@certificate.CertificateId)">
+                                                        <i class="bi bi-x-circle me-1"></i>Reject
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-award display-1 text-muted"></i>
+                            <h4 class="mt-3">No Certificates Found</h4>
+                            <p class="text-muted">No certificates have been issued yet.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reject Certificate Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectModalLabel">Reject Certificate</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="RejectCertificate" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" id="rejectCertificateId" name="certificateId" />
+                    <div class="mb-3">
+                        <label for="rejectReason" class="form-label">Reason for rejection (optional)</label>
+                        <textarea id="rejectReason" name="reason" class="form-control" rows="3" 
+                                  placeholder="Enter reason for rejecting this certificate..."></textarea>
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Warning:</strong> This action will permanently remove the certificate from the system.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-x-circle me-1"></i>Reject Certificate
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function rejectCertificate(certificateId) {
+            document.getElementById('rejectCertificateId').value = certificateId;
+            new bootstrap.Modal(document.getElementById('rejectModal')).show();
+        }
+
+        $(document).ready(function() {
+            if ($.fn.DataTable) {
+                $('.table').DataTable({
+                    "pageLength": 25,
+                    "order": [[3, "desc"]]
+                });
+            }
+        });
+    </script>
+}

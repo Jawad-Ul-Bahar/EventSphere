@@ -1,0 +1,367 @@
+@model collage.Controllers.FeedbackAnalyticsViewModel
+@{
+    ViewData["Title"] = "Feedback Analytics";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/Admin">Admin</a></li>
+                        <li class="breadcrumb-item"><a href="/Admin/FeedbackManagement">Feedback Management</a></li>
+                        <li class="breadcrumb-item active">Analytics</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Feedback Analytics</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.TotalFeedbacks</h3>
+                            <p class="mb-0">Total Reviews</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-chat-dots fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.AverageRating.ToString("F1")</h3>
+                            <p class="mb-0">Average Rating</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-star-fill fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.TopRatedEvents.Count</h3>
+                            <p class="mb-0">Rated Events</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-calendar-event fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.CategoryStats.Count</h3>
+                            <p class="mb-0">Categories</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-tags fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Trends -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Recent Trends (Last 30 Days vs Previous 30 Days)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var trend in Model.RecentTrends)
+                        {
+                            <div class="col-md-3 mb-3">
+                                <div class="card border">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">@trend.Label</h6>
+                                        <h4 class="text-primary mb-1">@trend.Current.ToString("F1")</h4>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            @if (trend.ChangePercentage > 0)
+                                            {
+                                                <i class="bi bi-arrow-up text-success me-1"></i>
+                                                <small class="text-success">+@trend.ChangePercentage.ToString("F1")%</small>
+                                            }
+                                            else if (trend.ChangePercentage < 0)
+                                            {
+                                                <i class="bi bi-arrow-down text-danger me-1"></i>
+                                                <small class="text-danger">@trend.ChangePercentage.ToString("F1")%</small>
+                                            }
+                                            else
+                                            {
+                                                <i class="bi bi-dash text-muted me-1"></i>
+                                                <small class="text-muted">0%</small>
+                                            }
+                                        </div>
+                                        <small class="text-muted">Previous: @trend.Previous.ToString("F1")</small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Rating Distribution -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Rating Distribution</h5>
+                </div>
+                <div class="card-body">
+                    @for (int i = 5; i >= 1; i--)
+                    {
+                        var count = Model.RatingDistribution.ContainsKey(i) ? Model.RatingDistribution[i] : 0;
+                        var percentage = Model.TotalFeedbacks > 0 ? (count * 100.0 / Model.TotalFeedbacks) : 0;
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="me-3">@i <i class="bi bi-star-fill text-warning"></i></span>
+                            <div class="progress flex-grow-1 me-3" style="height: 25px;">
+                                <div class="progress-bar bg-warning" style="width: @percentage%"></div>
+                            </div>
+                            <span class="fw-bold">@count</span>
+                            <small class="text-muted ms-2">(@percentage.ToString("F1")%)</small>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Statistics -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Category Statistics</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.CategoryStats.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Reviews</th>
+                                        <th>Avg Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var category in Model.CategoryStats)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@category.Category</strong>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">@category.Count</span>
+                                            </td>
+                                            <td>
+                                                <div class="text-warning">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="bi bi-star @(i <= category.AverageRating ? "fill" : "")"></i>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">@category.AverageRating.ToString("F1")/5</small>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-tags text-muted fa-2x mb-2"></i>
+                            <p class="text-muted">No category data available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Top Rated Events -->
+        <div class="col-md-8 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Top Rated Events</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.TopRatedEvents.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Event</th>
+                                        <th>Category</th>
+                                        <th>Rating</th>
+                                        <th>Reviews</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int i = 0; i < Model.TopRatedEvents.Count; i++)
+                                    {
+                                        var eventRating = Model.TopRatedEvents[i];
+                                        <tr>
+                                            <td>
+                                                @if (i < 3)
+                                                {
+                                                    <span class="badge bg-warning">#@(i + 1)</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">#@(i + 1)</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <strong>@eventRating.Event.Title</strong>
+                                                    <br>
+                                                    <small class="text-muted">@eventRating.Event.Venue</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">@eventRating.Event.Category</span>
+                                            </td>
+                                            <td>
+                                                <div class="text-warning">
+                                                    @for (int j = 1; j <= 5; j++)
+                                                    {
+                                                        <i class="bi bi-star @(j <= eventRating.AverageRating ? "fill" : "")"></i>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">@eventRating.AverageRating.ToString("F1")/5</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">@eventRating.TotalFeedbacks</span>
+                                            </td>
+                                            <td>
+                                                <small>@eventRating.Event.Date.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-calendar-x text-muted fa-2x mb-2"></i>
+                            <p class="text-muted">No rated events available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Statistics -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Monthly Statistics</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.MonthlyStats.Any())
+                    {
+                        @foreach (var stat in Model.MonthlyStats.Take(6))
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <strong>@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(stat.Month) @stat.Year</strong>
+                                    <br>
+                                    <small class="text-muted">@stat.Count reviews</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-warning">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="bi bi-star @(i <= stat.AverageRating ? "fill" : "")"></i>
+                                        }
+                                    </div>
+                                    <small class="text-muted">@stat.AverageRating.ToString("F1")/5</small>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <i class="bi bi-graph-up text-muted fa-2x mb-2"></i>
+                            <p class="text-muted">No monthly data available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Options -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Export Options</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Data Export</h6>
+                            <div class="d-grid gap-2">
+                                <a href="/Admin/ExportFeedback?format=csv" class="btn btn-outline-primary">
+                                    <i class="bi bi-file-earmark-text me-2"></i>Export All Feedback (CSV)
+                                </a>
+                                <a href="/Admin/ExportFeedback?format=excel" class="btn btn-outline-success">
+                                    <i class="bi bi-file-earmark-excel me-2"></i>Export All Feedback (Excel)
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Quick Actions</h6>
+                            <div class="d-grid gap-2">
+                                <a href="/Admin/FeedbackManagement" class="btn btn-outline-warning">
+                                    <i class="bi bi-gear me-2"></i>Manage Feedback
+                                </a>
+                                <a href="/Admin/Reports" class="btn btn-outline-info">
+                                    <i class="bi bi-graph-up me-2"></i>View Reports
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

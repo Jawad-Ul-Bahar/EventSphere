@@ -1,0 +1,206 @@
+@model collage.Models.UserNotificationPreferences
+@{
+    ViewData["Title"] = "Notification Preferences";
+}
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="display-6 fw-bold">
+                    <i class="fas fa-bell text-primary me-3"></i>Notification Preferences
+                </h1>
+                <form asp-action="Reset" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-secondary" onclick="return confirm('Are you sure you want to reset all preferences to default settings?')">
+                        <i class="fas fa-undo me-2"></i>Reset to Default
+                    </button>
+                </form>
+            </div>
+            <p class="text-muted">Customize how and when you receive notifications from EventSphere.</p>
+        </div>
+    </div>
+
+    <form asp-action="Index" method="post">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cog me-2"></i>General Settings
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="InAppNotifications" class="form-check-input" type="checkbox" id="inAppNotifications">
+                                    <label class="form-check-label" for="inAppNotifications">
+                                        <strong>In-App Notifications</strong>
+                                        <small class="d-block text-muted">Show notifications within the application</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="EmailNotifications" class="form-check-input" type="checkbox" id="emailNotifications">
+                                    <label class="form-check-label" for="emailNotifications">
+                                        <strong>Email Notifications</strong>
+                                        <small class="d-block text-muted">Send notifications via email</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="PushNotifications" class="form-check-input" type="checkbox" id="pushNotifications">
+                                    <label class="form-check-label" for="pushNotifications">
+                                        <strong>Push Notifications</strong>
+                                        <small class="d-block text-muted">Browser push notifications</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="EmailFrequency" class="form-label">Email Frequency</label>
+                                <select asp-for="EmailFrequency" class="form-select">
+                                    <option value="immediate">Immediate</option>
+                                    <option value="daily">Daily Digest</option>
+                                    <option value="weekly">Weekly Digest</option>
+                                    <option value="never">Never</option>
+                                </select>
+                                <small class="form-text text-muted">How often to receive email notifications</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar me-2"></i>Event Notifications
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="EventCreated" class="form-check-input" type="checkbox" id="eventCreated">
+                                    <label class="form-check-label" for="eventCreated">
+                                        <strong>New Events</strong>
+                                        <small class="d-block text-muted">When new events are created</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="EventUpdated" class="form-check-input" type="checkbox" id="eventUpdated">
+                                    <label class="form-check-label" for="eventUpdated">
+                                        <strong>Event Updates</strong>
+                                        <small class="d-block text-muted">When events you're registered for are updated</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="EventCancelled" class="form-check-input" type="checkbox" id="eventCancelled">
+                                    <label class="form-check-label" for="eventCancelled">
+                                        <strong>Event Cancellations</strong>
+                                        <small class="d-block text-muted">When events are cancelled</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="EventReminders" class="form-check-input" type="checkbox" id="eventReminders">
+                                    <label class="form-check-label" for="eventReminders">
+                                        <strong>Event Reminders</strong>
+                                        <small class="d-block text-muted">Reminders before events</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="EventCapacityFull" class="form-check-input" type="checkbox" id="eventCapacityFull">
+                                    <label class="form-check-label" for="eventCapacityFull">
+                                        <strong>Capacity Full</strong>
+                                        <small class="d-block text-muted">When events reach capacity</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bullhorn me-2"></i>System Notifications
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="SystemAnnouncements" class="form-check-input" type="checkbox" id="systemAnnouncements">
+                                    <label class="form-check-label" for="systemAnnouncements">
+                                        <strong>System Announcements</strong>
+                                        <small class="d-block text-muted">Important system-wide announcements</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="CertificateAvailable" class="form-check-input" type="checkbox" id="certificateAvailable">
+                                    <label class="form-check-label" for="certificateAvailable">
+                                        <strong>Certificate Available</strong>
+                                        <small class="d-block text-muted">When certificates are ready for download</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="FeedbackRequests" class="form-check-input" type="checkbox" id="feedbackRequests">
+                                    <label class="form-check-label" for="feedbackRequests">
+                                        <strong>Feedback Requests</strong>
+                                        <small class="d-block text-muted">Requests to provide feedback for events</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input asp-for="AttendanceMarked" class="form-check-input" type="checkbox" id="attendanceMarked">
+                                    <label class="form-check-label" for="attendanceMarked">
+                                        <strong>Attendance Marked</strong>
+                                        <small class="d-block text-muted">When your attendance is recorded</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between">
+                    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save Preferences
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Notification preferences JavaScript removed as requested
+        // Only basic form functionality remains
+    </script>
+}

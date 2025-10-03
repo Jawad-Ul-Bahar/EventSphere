@@ -1,0 +1,390 @@
+@model collage.Controllers.ReportsViewModel
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "_OrganizationLayout";
+}
+
+<!-- Reports & Analytics -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3><i class="bi bi-graph-up me-2"></i>Reports & Analytics</h3>
+    </div>
+    <div class="admin-card-body">
+
+    <!-- Event Participation Report -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Event Participation Report</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Event Title</th>
+                                    <th>Total Registrations</th>
+                                    <th>Confirmed</th>
+                                    <th>Cancelled</th>
+                                    <th>Participation Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var report in Model.EventParticipation)
+                                {
+                                    <tr>
+                                        <td>@report.EventTitle</td>
+                                        <td>@report.TotalRegistrations</td>
+                                        <td>
+                                            <span class="badge bg-success">@report.ConfirmedRegistrations</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-danger">@report.CancelledRegistrations</span>
+                                        </td>
+                                        <td>
+                                            @{
+                                                var participationRate = report.TotalRegistrations > 0 
+                                                    ? (double)report.ConfirmedRegistrations / report.TotalRegistrations * 100 
+                                                    : 0;
+                                            }
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar" role="progressbar" 
+                                                     style="width: @participationRate.ToString("F1")%">
+                                                    @participationRate.ToString("F1")%
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Statistics -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Category Statistics</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var category in Model.CategoryStats)
+                        {
+                            <div class="col-md-4 mb-4">
+                                <div class="card border-left-primary">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                    @category.Category
+                                                </div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                    @category.EventCount Events
+                                                </div>
+                                                <div class="text-muted">
+                                                    @category.TotalRegistrations Total Registrations
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-tag fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Growth Chart -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">User Growth</h6>
+                </div>
+                <div class="card-body">
+                    @if (Model.UserGrowth.Any())
+                    {
+                        <canvas id="userGrowthChart" width="400" height="100"></canvas>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No user growth data available</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Options -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Export Reports</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-primary w-100" onclick="exportToPDF()">
+                                <i class="fas fa-file-pdf me-2"></i>Export All to PDF
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-success w-100" onclick="exportToExcel()">
+                                <i class="fas fa-file-excel me-2"></i>Export All to Excel
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-info w-100" onclick="exportToCSV()">
+                                <i class="fas fa-file-csv me-2"></i>Export All to CSV
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-warning w-100" onclick="printReport()">
+                                <i class="fas fa-print me-2"></i>Print Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // User Growth Chart
+        @if (Model.UserGrowth.Any())
+        {
+            <text>
+            const ctx = document.getElementById('userGrowthChart').getContext('2d');
+            const userGrowthData = @Html.Raw(Json.Serialize(Model.UserGrowth.Select(r => new { date = r.Date.ToString("MMM dd"), users = r.NewUsers })));
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: userGrowthData.map(item => item.date),
+                    datasets: [{
+                        label: 'New Users',
+                        data: userGrowthData.map(item => item.users),
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            </text>
+        }
+
+        // Export functions
+        function exportToPDF() {
+            showExportLoading('PDF');
+            window.open('@Url.Action("ExportReports", "Organization", new { format = "pdf" })', '_blank');
+            hideExportLoading('PDF');
+        }
+
+        function exportToExcel() {
+            showExportLoading('Excel');
+            window.open('@Url.Action("ExportReports", "Organization", new { format = "excel" })', '_blank');
+            hideExportLoading('Excel');
+        }
+
+        function exportToCSV() {
+            showExportLoading('CSV');
+            window.open('@Url.Action("ExportReports", "Organization", new { format = "csv" })', '_blank');
+            hideExportLoading('CSV');
+        }
+
+        function showExportLoading(format) {
+            const buttons = document.querySelectorAll('button[onclick*="exportTo' + format + '"]');
+            buttons.forEach(button => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Exporting...';
+                button.disabled = true;
+                button.dataset.originalText = originalText;
+            });
+        }
+
+        function hideExportLoading(format) {
+            setTimeout(() => {
+                const buttons = document.querySelectorAll('button[onclick*="exportTo' + format + '"]');
+                buttons.forEach(button => {
+                    if (button.dataset.originalText) {
+                        button.innerHTML = button.dataset.originalText;
+                        button.disabled = false;
+                    }
+                });
+            }, 1000);
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        // Individual report export functions
+        function exportEventParticipation() {
+            // Get the table data and create CSV
+            const table = document.querySelector('table');
+            if (table) {
+                let csv = 'Event Title,Total Registrations,Confirmed,Cancelled,Participation Rate\n';
+                const rows = table.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    if (cells.length >= 5) {
+                        const eventTitle = cells[0].textContent.trim().replace(/,/g, ';');
+                        const totalReg = cells[1].textContent.trim();
+                        const confirmed = cells[2].textContent.trim();
+                        const cancelled = cells[3].textContent.trim();
+                        const participationRate = cells[4].textContent.trim();
+                        csv += `"${eventTitle}",${totalReg},${confirmed},${cancelled},"${participationRate}"\n`;
+                    }
+                });
+                
+                downloadCSV(csv, 'event_participation_report.csv');
+            }
+        }
+
+        function exportUserGrowth() {
+            // Export participant growth data as CSV
+            const userGrowthData = @Html.Raw(Json.Serialize(Model.UserGrowth.Select(r => new { date = r.Date.ToString("yyyy-MM-dd"), users = r.NewUsers })));
+            let csv = 'Date,New Participants\n';
+            userGrowthData.forEach(item => {
+                csv += `${item.date},${item.users}\n`;
+            });
+            downloadCSV(csv, 'participant_growth_report.csv');
+        }
+
+        function exportCategoryStats() {
+            // Export category statistics as CSV
+            const categoryData = @Html.Raw(Json.Serialize(Model.CategoryStats.Select(c => new { category = c.Category, eventCount = c.EventCount, totalRegistrations = c.TotalRegistrations })));
+            let csv = 'Category,Event Count,Total Registrations\n';
+            categoryData.forEach(item => {
+                csv += `"${item.category}",${item.eventCount},${item.totalRegistrations}\n`;
+            });
+            downloadCSV(csv, 'category_statistics_report.csv');
+        }
+
+        function downloadCSV(csvContent, filename) {
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showSuccessToast('Export completed successfully!', filename + ' has been downloaded.');
+        }
+
+        function showSuccessToast(title, message) {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <div>
+                        <strong>${title}</strong><br>
+                        <small>${message}</small>
+                    </div>
+                    <button type="button" class="btn-close" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            // Add to page
+            document.body.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+    </script>
+}
+
+<style>
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+    .text-xs {
+        font-size: 0.7rem;
+    }
+    .text-gray-300 {
+        color: #dddfeb !important;
+    }
+    .text-gray-800 {
+        color: #5a5c69 !important;
+    }
+    
+    /* Toast Notification Styles */
+    .toast-notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        border: 1px solid #28a745;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1050;
+        min-width: 300px;
+        max-width: 400px;
+        animation: slideInRight 0.3s ease-out;
+    }
+    
+    .toast-content {
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .toast-content .btn-close {
+        margin-left: auto;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: #6c757d;
+        cursor: pointer;
+    }
+    
+    .toast-content .btn-close:hover {
+        color: #000;
+    }
+    
+    @@keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+</style>

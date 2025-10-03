@@ -1,0 +1,240 @@
+@model collage.Controllers.UserDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">Welcome back, @Model.User.FullName!</h2>
+                            <p class="mb-0">Manage your events, track your participation, and stay updated with EventSphere.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <i class="fas fa-user-circle" style="font-size: 4rem; opacity: 0.7;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">@Model.TotalEventsRegistered</h4>
+                            <p class="mb-0">Events Registered</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-calendar-check fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">@Model.TotalEventsAttended</h4>
+                            <p class="mb-0">Events Attended</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-user-check fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">@Model.TotalCertificates</h4>
+                            <p class="mb-0">Certificates</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-certificate fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-0">@Model.TotalFeedback</h4>
+                            <p class="mb-0">Feedback Given</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-comments fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Upcoming Events -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-alt text-primary me-2"></i>Upcoming Events
+                    </h5>
+                    <a asp-controller="Registration" asp-action="MyEvents" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.UpcomingRegistrations.Any())
+                    {
+                        @foreach (var registration in Model.UpcomingRegistrations)
+                        {
+                            <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">@registration.Event.Title</h6>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>@registration.Event.Date.ToString("MMM dd, yyyy")
+                                        <i class="fas fa-clock ms-2 me-1"></i>@registration.Event.Time.ToString(@"hh\:mm")
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-primary">@registration.Event.Category</span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No upcoming events registered.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history text-success me-2"></i>Recent Activity
+                    </h5>
+                    <a asp-controller="QRCode" asp-action="MyAttendance" class="btn btn-sm btn-outline-success">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentActivity.Any())
+                    {
+                        @foreach (var activity in Model.RecentActivity)
+                        {
+                            <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">@activity.Event.Title</h6>
+                                    <small class="text-muted">
+                                        <i class="fas fa-check-circle text-success me-1"></i>Attended
+                                        <i class="fas fa-clock ms-2 me-1"></i>@activity.MarkedOn.ToString("MMM dd, yyyy")
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-success">Completed</span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No recent activity.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- My Feedback -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star text-warning me-2"></i>My Feedback
+                    </h5>
+                    <a asp-controller="Feedback" asp-action="MyFeedback" class="btn btn-sm btn-outline-warning">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.MyFeedback.Any())
+                    {
+                        @foreach (var feedback in Model.MyFeedback)
+                        {
+                            <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">@feedback.Event.Title</h6>
+                                    <div class="text-warning mb-1">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="fas fa-star @(i <= feedback.Rating ? "" : "text-muted")"></i>
+                                        }
+                                    </div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>@feedback.SubmittedOn.ToString("MMM dd, yyyy")
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No feedback submitted yet.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificates -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-certificate text-warning me-2"></i>My Certificates
+                    </h5>
+                    <a href="#" class="btn btn-sm btn-outline-warning">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.Certificates.Any())
+                    {
+                        @foreach (var certificate in Model.Certificates)
+                        {
+                            <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">@certificate.Event.Title</h6>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>Issued: @certificate.IssuedOn.ToString("MMM dd, yyyy")
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <a href="@certificate.CertificateUrl" class="btn btn-sm btn-outline-primary" target="_blank">
+                                        <i class="fas fa-download me-1"></i>Download
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No certificates available.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

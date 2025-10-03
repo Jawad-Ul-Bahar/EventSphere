@@ -1,0 +1,203 @@
+@model collage.Models.User
+@{
+    var stats = ViewBag.Stats as dynamic;
+}
+
+<div class="row">
+    <!-- Profile Information -->
+    <div class="col-md-4">
+        <div class="text-center mb-4">
+            <div class="profile-avatar mb-3">
+                <i class="fas fa-user-circle text-primary" style="font-size: 5rem;"></i>
+            </div>
+            <h4 class="mb-1">@Model.FullName</h4>
+            <p class="text-muted mb-2">@Model.Email</p>
+            <span class="badge @(User.IsInRole("Admin") ? "bg-danger" : User.IsInRole("Organizer") ? "bg-warning" : "bg-success") fs-6">
+                @if (User.IsInRole("Admin"))
+                {
+                    <text>Administrator</text>
+                }
+                else if (User.IsInRole("Organizer"))
+                {
+                    <text>Organizer</text>
+                }
+                else
+                {
+                    <text>Participant</text>
+                }
+            </span>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Quick Stats
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6 mb-3">
+                        <div class="border-end">
+                            <h5 class="text-primary mb-1">@stats.TotalEventsRegistered</h5>
+                            <small class="text-muted">Events Registered</small>
+                        </div>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h5 class="text-success mb-1">@stats.TotalEventsAttended</h5>
+                        <small class="text-muted">Events Attended</small>
+                    </div>
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h5 class="text-warning mb-1">@stats.TotalCertificates</h5>
+                            <small class="text-muted">Certificates</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h5 class="text-info mb-1">@stats.TotalFeedback</h5>
+                        <small class="text-muted">Feedback Given</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Form -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>Edit Profile
+                </h6>
+            </div>
+            <div class="card-body">
+                <form id="profileForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="FullName" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="FullName" name="FullName" value="@Model.FullName" required />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="Email" value="@Model.Email" readonly />
+                            <small class="form-text text-muted">Email cannot be changed</small>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="Mobile" class="form-label">Mobile Number</label>
+                            <input type="tel" class="form-control" id="Mobile" name="Mobile" value="@Model.Mobile" />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Department" class="form-label">Department</label>
+                            <input type="text" class="form-control" id="Department" name="Department" value="@Model.Department" />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="EnrollmentNo" class="form-label">Enrollment Number</label>
+                            <input type="text" class="form-control" id="EnrollmentNo" name="EnrollmentNo" value="@Model.EnrollmentNo" />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="CreatedAt" class="form-label">Member Since</label>
+                            <input type="text" class="form-control" value="@Model.CreatedAt.ToString("MMM dd, yyyy")" readonly />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success/Error Messages -->
+<div id="profileMessage" class="alert" style="display: none;"></div>
+
+<script>
+    $(document).ready(function() {
+        // Profile form submission
+        $('#profileForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous validation
+            $('.form-control').removeClass('is-invalid');
+            $('.invalid-feedback').text('');
+            
+            // Show loading state
+            const submitBtn = $(this).find('button[type="submit"]');
+            const originalText = submitBtn.html();
+            submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Updating...').prop('disabled', true);
+            
+            // Collect form data
+            const formData = {
+                FullName: $('#FullName').val(),
+                Mobile: $('#Mobile').val(),
+                Department: $('#Department').val(),
+                EnrollmentNo: $('#EnrollmentNo').val()
+            };
+            
+            // Send AJAX request
+            $.post('@Url.Action("UpdateProfileModal", "Dashboard")', formData)
+                .done(function(response) {
+                    if (response.success) {
+                        showMessage('success', response.message);
+                        // Reload profile content after 2 seconds
+                        setTimeout(function() {
+                            loadProfileContent();
+                        }, 2000);
+                    } else {
+                        showMessage('danger', response.message);
+                    }
+                })
+                .fail(function(xhr) {
+                    if (xhr.status === 400) {
+                        const response = JSON.parse(xhr.responseText);
+                        showMessage('danger', response.message);
+                        
+                        // Show field-specific errors if available
+                        if (response.errors) {
+                            Object.keys(response.errors).forEach(function(field) {
+                                $('#' + field).addClass('is-invalid');
+                                $('#' + field).siblings('.invalid-feedback').text(response.errors[field][0]);
+                            });
+                        }
+                    } else {
+                        showMessage('danger', 'An error occurred while updating your profile. Please try again.');
+                    }
+                })
+                .always(function() {
+                    // Restore button state
+                    submitBtn.html(originalText).prop('disabled', false);
+                });
+        });
+        
+        function showMessage(type, message) {
+            const alertDiv = $('#profileMessage');
+            alertDiv.removeClass('alert-success alert-danger alert-warning alert-info')
+                   .addClass('alert-' + type)
+                   .html('<i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + ' me-2"></i>' + message)
+                   .show();
+            
+            // Auto-hide after 5 seconds
+            setTimeout(function() {
+                alertDiv.fadeOut();
+            }, 5000);
+        }
+    });
+</script>

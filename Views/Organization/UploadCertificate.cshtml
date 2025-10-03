@@ -1,0 +1,86 @@
+@model collage.Controllers.UploadCertificateViewModel
+@{
+    ViewData["Title"] = "Upload Certificate";
+    Layout = "_OrganizationLayout";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3><i class="bi bi-upload me-2"></i>Upload Certificate</h3>
+    </div>
+    <div class="admin-card-body">
+        <!-- Student and Event Information -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="fw-bold">Certificate Information</h5>
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Student:</strong> @Model.StudentName</p>
+                                <p><strong>Event:</strong> @Model.EventTitle</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Event Date:</strong> @Model.EventDate.ToString("MMM dd, yyyy")</p>
+                                <p><strong>Student ID:</strong> @Model.StudentId</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Form -->
+        <form asp-action="UploadCertificate" method="post" enctype="multipart/form-data">
+            <input asp-for="EventId" type="hidden" />
+            <input asp-for="StudentId" type="hidden" />
+            <input asp-for="EventTitle" type="hidden" />
+            <input asp-for="StudentName" type="hidden" />
+            <input asp-for="EventDate" type="hidden" />
+
+            <div class="mb-3">
+                <label for="certificateFile" class="form-label">Certificate File (PDF only) *</label>
+                <input type="file" name="certificateFile" id="certificateFile" class="form-control" accept=".pdf" required />
+                <div class="form-text">Only PDF files are accepted. Maximum file size: 10MB</div>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Important:</strong> Please ensure the certificate file is properly formatted and contains all necessary information before uploading.
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Events" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Events
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-upload me-2"></i>Upload Certificate
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // File validation
+        document.getElementById('certificateFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Check file type
+                if (file.type !== 'application/pdf') {
+                    alert('Please select a PDF file.');
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Check file size (10MB limit)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('File size must be less than 10MB.');
+                    e.target.value = '';
+                    return;
+                }
+            }
+        });
+    </script>
+}

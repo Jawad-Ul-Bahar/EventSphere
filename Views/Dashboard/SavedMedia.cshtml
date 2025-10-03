@@ -1,0 +1,75 @@
+@model List<collage.Models.MediaGallery>
+@{
+    ViewData["Title"] = "Saved Media";
+}
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6 fw-bold">
+                <i class="fas fa-images text-primary me-3"></i>Saved Media
+            </h1>
+            <p class="lead text-muted">Photos and videos from events you attended</p>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var media in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card">
+                        @if (media.FileType == "image")
+                        {
+                            <img src="@media.FileUrl" class="card-img-top" alt="@media.Caption" style="height: 200px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height: 200px;">
+                                <i class="fas fa-video text-muted fa-3x"></i>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h6 class="card-title">@media.Event.Title</h6>
+                            @if (!string.IsNullOrEmpty(media.Caption))
+                            {
+                                <p class="card-text text-muted">@media.Caption</p>
+                            }
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>@media.UploadedOn.ToString("MMM dd, yyyy")
+                                </small>
+                                <div>
+                                    @if (media.FileType == "image")
+                                    {
+                                        <a href="@media.FileUrl" class="btn btn-sm btn-outline-primary" target="_blank">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="@media.FileUrl" class="btn btn-sm btn-outline-primary" target="_blank">
+                                            <i class="fas fa-play me-1"></i>Play
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-images text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No saved media</h3>
+            <p class="text-muted">Media from events you attend will appear here.</p>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-calendar me-2"></i>Browse Events
+            </a>
+        </div>
+    }
+</div>

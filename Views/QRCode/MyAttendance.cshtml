@@ -1,0 +1,168 @@
+@model List<collage.Models.Attendance>
+@{
+    ViewData["Title"] = "My Attendance";
+}
+
+<div class="container">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6 fw-bold">
+                <i class="fas fa-clipboard-check text-primary me-3"></i>My Attendance
+            </h1>
+            <p class="lead text-muted">Track your event attendance history</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-success">@Model.Count</h5>
+                    <p class="card-text">Events Attended</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-info">
+                        @if (Model.Any())
+                        {
+                            @Model.Count(a => a.MarkedOn >= DateTime.Now.AddDays(-30))
+                        }
+                        else
+                        {
+                            @:0
+                        }
+                    </h5>
+                    <p class="card-text">This Month</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">
+                        @if (Model.Any())
+                        {
+                            @Model.Count(a => a.MarkedOn >= DateTime.Now.AddDays(-7))
+                        }
+                        else
+                        {
+                            @:0
+                        }
+                    </h5>
+                    <p class="card-text">This Week</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance List -->
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var attendance in Model)
+            {
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card shadow-sm h-100 @(attendance.Attended ? "border-success" : "border-warning")">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title mb-0">@attendance.Event?.Title</h5>
+                                @if (attendance.Attended)
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i>Present
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-times me-1"></i>Absent
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        @attendance.Event?.Date.ToString("MMM dd, yyyy")
+                                    </small>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        @attendance.Event?.Time.ToString(@"hh\:mm")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    @attendance.Event?.Venue
+                                </small>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-user me-1"></i>
+                                    Organizer: @attendance.Event?.Organizer?.FullName
+                                </small>
+                            </div>
+
+                            @if (attendance.Attended)
+                            {
+                                <div class="mb-3">
+                                    <small class="text-success">
+                                        <i class="fas fa-check-circle me-1"></i>
+                                        Checked in: @attendance.MarkedOn.ToString("MMM dd, yyyy 'at' hh:mm")
+                                    </small>
+                                </div>
+                            }
+
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Events" asp-action="Details" asp-route-id="@attendance.EventId" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye me-1"></i>View Event
+                                </a>
+                                
+                                @if (attendance.Attended && attendance.Event?.Date < DateTime.Now)
+                                {
+                                    <a asp-controller="Feedback" asp-action="Create" asp-route-eventId="@attendance.EventId" 
+                                       class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-comment me-1"></i>Feedback
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-clipboard-check text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No attendance records found</h3>
+            <p class="text-muted">You haven't attended any events yet. Start by registering for events!</p>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-primary mt-3">
+                <i class="fas fa-calendar me-2"></i>Browse Events
+            </a>
+        </div>
+    }
+
+    <!-- Quick Actions -->
+    <div class="text-center mt-4">
+        <a asp-controller="Events" asp-action="Index" class="btn btn-outline-primary me-2">
+            <i class="fas fa-calendar me-1"></i>Browse Events
+        </a>
+        <a asp-controller="Registration" asp-action="MyEvents" class="btn btn-outline-secondary">
+            <i class="fas fa-list me-1"></i>My Events
+        </a>
+    </div>
+</div>

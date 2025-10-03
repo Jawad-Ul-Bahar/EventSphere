@@ -1,0 +1,362 @@
+/* Simple QR Scanner Styles */
+.simple-scanner-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.scanner-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.scanner-header h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+.scanner-header p {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.scanner-links {
+    margin-top: 10px;
+}
+
+.scanner-link {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.scanner-link:hover {
+    background: #007bff;
+    color: white;
+}
+
+.scanner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.camera-section {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 20px;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+}
+
+#cameraVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.camera-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.placeholder-content {
+    text-align: center;
+}
+
+.placeholder-content i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.placeholder-content p {
+    margin: 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.scanner-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #545b62;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status-section {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.status-message {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.status-message p {
+    margin: 0;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.result-display {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.result-header h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 1.3rem;
+}
+
+.result-content {
+    text-align: center;
+}
+
+.success-message,
+.error-message {
+    padding: 20px;
+}
+
+.success-message i,
+.error-message i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.success-message i {
+    color: #28a745;
+}
+
+.error-message i {
+    color: #dc3545;
+}
+
+.success-message h4,
+.error-message h4 {
+    margin: 10px 0;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.success-message p,
+.error-message p {
+    margin: 10px 0;
+    color: #666;
+}
+
+.result-details {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.result-details p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+.result-details strong {
+    color: #333;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .simple-scanner-container {
+        padding: 15px;
+    }
+
+    .scanner-header h1 {
+        font-size: 2rem;
+    }
+
+    .scanner-content {
+        gap: 20px;
+    }
+
+    .camera-section {
+        padding: 15px;
+    }
+
+    .video-container {
+        aspect-ratio: 3/4;
+    }
+
+    .scanner-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .status-section {
+        padding: 15px;
+    }
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.camera-placeholder.loading .placeholder-content {
+    animation: pulse 2s infinite;
+}
+
+/* Success animation */
+@keyframes checkmark {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.success-message i {
+    animation: checkmark 0.6s ease-out;
+}
+
+/* Error animation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.error-message {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Manual input fallback styles */
+.fallback-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.fallback-section h5 {
+    margin-bottom: 15px;
+    color: #495057;
+    font-size: 1rem;
+}
+
+.manual-input {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.manual-input .form-control {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.manual-input .form-control:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.manual-input .btn-secondary {
+    padding: 10px 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.manual-input .btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* Responsive adjustments for manual input */
+@media (max-width: 768px) {
+    .manual-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .manual-input .btn-secondary {
+        align-self: flex-end;
+        width: auto;
+    }
+}

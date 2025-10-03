@@ -1,0 +1,281 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Event Attendance";
+    var eventEntity = ViewBag.Event as collage.Models.Event;
+    var attendance = ViewBag.Attendance as List<collage.Models.Attendance>;
+    var registrations = ViewBag.Registrations as List<collage.Models.Registration>;
+}
+
+<div class="container">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6 fw-bold">
+                <i class="fas fa-clipboard-check text-primary me-3"></i>Event Attendance
+            </h1>
+            <p class="lead text-muted">Manage attendance for your event</p>
+        </div>
+    </div>
+
+    <!-- Event Info -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">
+                <i class="fas fa-calendar-check me-2"></i>@eventEntity?.Title
+            </h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <small class="text-muted">
+                        <i class="fas fa-calendar me-1"></i>
+                        @eventEntity?.Date.ToString("MMM dd, yyyy")
+                    </small>
+                </div>
+                <div class="col-md-3">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @eventEntity?.Time.ToString(@"hh\:mm")
+                    </small>
+                </div>
+                <div class="col-md-3">
+                    <small class="text-muted">
+                        <i class="fas fa-map-marker-alt me-1"></i>
+                        @eventEntity?.Venue
+                    </small>
+                </div>
+                <div class="col-md-3">
+                    <small class="text-muted">
+                        <i class="fas fa-users me-1"></i>
+                        @(attendance?.Count ?? 0) / @(registrations?.Count ?? 0) attended
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex gap-2">
+                <a asp-action="Scan" class="btn btn-primary">
+                    <i class="fas fa-qrcode me-1"></i>Scan QR Codes
+                </a>
+                <button onclick="exportAttendance()" class="btn btn-outline-success">
+                    <i class="fas fa-download me-1"></i>Export Attendance
+                </button>
+                <button onclick="printAttendance()" class="btn btn-outline-secondary">
+                    <i class="fas fa-print me-1"></i>Print List
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-success">@(attendance?.Count ?? 0)</h5>
+                    <p class="card-text">Attended</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">@((registrations?.Count ?? 0) - (attendance?.Count ?? 0))</h5>
+                    <p class="card-text">Not Attended</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-info">@(registrations?.Count ?? 0)</h5>
+                    <p class="card-text">Total Registered</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">
+                        @if (registrations?.Count > 0)
+                        {
+                            @Math.Round((double)(attendance?.Count ?? 0) / registrations.Count * 100, 1)@:%
+                        }
+                        else
+                        {
+                            @:0%
+                        }
+                    </h5>
+                    <p class="card-text">Attendance Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance List -->
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i>Attendance List
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            @if (registrations?.Any() == true)
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="attendance-table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Enrollment No.</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Checked In</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var registration in registrations)
+                            {
+                                var studentAttendance = attendance?.FirstOrDefault(a => a.StudentId == registration.StudentId);
+                                <tr class="@(studentAttendance != null ? "table-success" : "")">
+                                    <td>
+                                        <strong>@registration.Student?.FullName</strong>
+                                    </td>
+                                    <td>@registration.Student?.Email</td>
+                                    <td>@registration.Student?.EnrollmentNo</td>
+                                    <td>@registration.Student?.Department</td>
+                                    <td>
+                                        @if (studentAttendance != null)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check me-1"></i>Present
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">
+                                                <i class="fas fa-times me-1"></i>Absent
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (studentAttendance != null)
+                                        {
+                                            <small class="text-muted">
+                                                @studentAttendance.MarkedOn.ToString("MMM dd, yyyy 'at' hh:mm")
+                                            </small>
+                                        }
+                                        else
+                                        {
+                                            <small class="text-muted">-</small>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (studentAttendance == null)
+                                        {
+                                            <button class="btn btn-sm btn-outline-success" 
+                                                    onclick="markAttendance('@registration.StudentId', '@registration.Student?.FullName')">
+                                                <i class="fas fa-check me-1"></i>Mark Present
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-sm btn-outline-danger" 
+                                                    onclick="removeAttendance('@studentAttendance.AttendanceId', '@registration.Student?.FullName')">
+                                                <i class="fas fa-times me-1"></i>Remove
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-users text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No registrations found</h5>
+                    <p class="text-muted">No one has registered for this event yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-controller="Events" asp-action="Details" asp-route-id="@eventEntity?.EventId" 
+           class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Back to Event
+        </a>
+    </div>
+</div>
+
+<script>
+function exportAttendance() {
+    const table = document.getElementById('attendance-table');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    
+    let csv = 'Student Name,Email,Enrollment No,Department,Status,Checked In\n';
+    
+    rows.slice(1).forEach(row => {
+        const cells = Array.from(row.querySelectorAll('td'));
+        const rowData = cells.map(cell => {
+            const text = cell.textContent.trim();
+            return `"${text.replace(/"/g, '""')}"`;
+        });
+        csv += rowData.join(',') + '\n';
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'attendance-@(eventEntity?.EventId)-@(DateTime.Now.ToString("yyyyMMdd")).csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+}
+
+function printAttendance() {
+    window.print();
+}
+
+function markAttendance(studentId, studentName) {
+    if (confirm(`Mark ${studentName} as present?`)) {
+        // This would typically make an AJAX call to mark attendance
+        // For now, we'll just show a message
+        alert('Attendance marking functionality would be implemented here.');
+    }
+}
+
+function removeAttendance(attendanceId, studentName) {
+    if (confirm(`Remove ${studentName} from attendance?`)) {
+        // This would typically make an AJAX call to remove attendance
+        // For now, we'll just show a message
+        alert('Attendance removal functionality would be implemented here.');
+    }
+}
+</script>
+
+<style>
+@@media print {
+    .btn, .card-header {
+        display: none !important;
+    }
+    
+    .table {
+        font-size: 12px;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+}
+</style>

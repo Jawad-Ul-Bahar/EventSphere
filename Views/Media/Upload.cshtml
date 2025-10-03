@@ -1,0 +1,209 @@
+@{
+    ViewData["Title"] = "Upload Photo";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                 
+                </div>
+                <h4 class="page-title">Upload Photo</h4>
+                <p class="text-muted">Upload photos for your events. Photos will be visible after admin approval.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-cloud-upload me-2"></i>Photo Upload Form
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="mb-3">
+                            <label for="eventId" class="form-label">Select Event *</label>
+                            <select class="form-select" id="eventId" name="eventId" required>
+                                <option value="">Choose an event...</option>
+                                @if (ViewBag.Events != null)
+                                {
+                                    @foreach (var eventItem in ViewBag.Events)
+                                    {
+                                        <option value="@eventItem.EventId">
+                                            @eventItem.Title - @eventItem.Date.ToString("MMM dd, yyyy") (@eventItem.Venue)
+                                        </option>
+                                    }
+                                }
+                            </select>
+                            <div class="form-text">Only your own events are available for photo upload.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="file" class="form-label">Photo File *</label>
+                            <input type="file" class="form-control" id="file" name="file" accept="image/*" required>
+                            <div class="form-text">Supported formats: JPEG, PNG, GIF, WebP. Maximum size: 5MB.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Photo Title *</label>
+                            <input type="text" class="form-control" id="title" name="title" placeholder="Enter photo title" required maxlength="255">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" placeholder="Enter photo description (optional)" maxlength="500"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Important:</strong> Your photo will be reviewed by an administrator before it appears in the gallery. 
+                                You will be notified once it's approved or if any changes are needed.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/Media/Gallery" class="btn btn-secondary me-md-2">
+                                <i class="bi bi-arrow-left me-2"></i>Back to Gallery
+                            </a>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="bi bi-cloud-upload me-2"></i>Upload Photo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Guidelines -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightbulb me-2"></i>Upload Guidelines
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-success">✅ What's Allowed:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-check text-success me-2"></i>High-quality event photos</li>
+                                <li><i class="bi bi-check text-success me-2"></i>Photos showing event activities</li>
+                                <li><i class="bi bi-check text-success me-2"></i>Group photos and candid shots</li>
+                                <li><i class="bi bi-check text-success me-2"></i>Event venue and setup photos</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-danger">❌ What's Not Allowed:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-x text-danger me-2"></i>Inappropriate or offensive content</li>
+                                <li><i class="bi bi-x text-danger me-2"></i>Photos not related to events</li>
+                                <li><i class="bi bi-x text-danger me-2"></i>Blurry or low-quality images</li>
+                                <li><i class="bi bi-x text-danger me-2"></i>Copyrighted material</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('uploadForm');
+            const fileInput = document.getElementById('file');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // File validation
+            fileInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    // Check file size (5MB max)
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('File size too large. Maximum size is 5MB.');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Check file type
+                    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                        alert('Invalid file type. Only JPEG, PNG, GIF, and WebP images are allowed.');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Show file info
+                    const fileInfo = document.createElement('div');
+                    fileInfo.className = 'form-text text-success';
+                    fileInfo.innerHTML = `<i class="bi bi-file-image me-1"></i>Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                    
+                    // Remove previous file info
+                    const existingInfo = this.parentNode.querySelector('.text-success');
+                    if (existingInfo) {
+                        existingInfo.remove();
+                    }
+                    
+                    this.parentNode.appendChild(fileInfo);
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                const eventId = document.getElementById('eventId').value;
+                const file = fileInput.files[0];
+                const title = document.getElementById('title').value.trim();
+
+                if (!eventId) {
+                    alert('Please select an event.');
+                    e.preventDefault();
+                    return;
+                }
+
+                if (!file) {
+                    alert('Please select a photo file.');
+                    e.preventDefault();
+                    return;
+                }
+
+                if (!title) {
+                    alert('Please enter a photo title.');
+                    e.preventDefault();
+                    return;
+                }
+
+                // Show loading state
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Uploading...';
+                submitBtn.disabled = true;
+            });
+        });
+    </script>
+}

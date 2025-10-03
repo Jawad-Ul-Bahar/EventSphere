@@ -1,0 +1,210 @@
+@model List<collage.Controllers.NotificationViewModel>
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="container">
+    <form id="csrf-form" style="display: none;">
+        @Html.AntiForgeryToken()
+    </form>
+    
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6 fw-bold">
+                <i class="fas fa-bell text-primary me-3"></i>Notifications
+            </h1>
+            <p class="lead text-muted">Stay updated with your event activities</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            @if (Model.Any())
+            {
+                @foreach (var notification in Model)
+                {
+                    <div class="card mb-3 @(notification.IsRead ? "" : "border-primary")" 
+                         @if (notification.AnnouncementId.HasValue) { <text>onclick="markAsRead(event, @notification.AnnouncementId)" style="cursor: pointer;"</text> }>
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0 me-3">
+                                    @if (notification.Type == "info")
+                                    {
+                                        <i class="fas fa-info-circle text-info fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "warning")
+                                    {
+                                        <i class="fas fa-exclamation-triangle text-warning fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "success")
+                                    {
+                                        <i class="fas fa-check-circle text-success fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "danger")
+                                    {
+                                        <i class="fas fa-exclamation-circle text-danger fa-2x"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-bell text-primary fa-2x"></i>
+                                    }
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <h5 class="card-title mb-2 @(notification.IsRead ? "text-muted" : "fw-bold")">
+                                            @notification.Title
+                                            @if (!notification.IsRead && notification.AnnouncementId.HasValue)
+                                            {
+                                                <span class="badge bg-primary ms-2">New</span>
+                                            }
+                                        </h5>
+                                        @if (notification.AnnouncementId.HasValue)
+                                        {
+                                            <small class="text-muted">
+                                                <i class="fas @(notification.IsRead ? "fa-check-circle text-success" : "fa-circle text-primary") me-1"></i>
+                                                @(notification.IsRead ? "Read" : "Unread")
+                                            </small>
+                                        }
+                                    </div>
+                                    <p class="card-text">@notification.Message</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-clock me-1"></i>@notification.CreatedAt.ToString("MMM dd, yyyy 'at' hh:mm")
+                                        </small>
+                                        @if (!string.IsNullOrEmpty(notification.ActionUrl))
+                                        {
+                                            <a href="@notification.ActionUrl" class="btn btn-sm btn-outline-primary" onclick="event.stopPropagation();">
+                                                <i class="fas fa-external-link-alt me-1"></i>
+                                                @(notification.ActionText ?? "View Details")
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-bell-slash text-muted" style="font-size: 4rem;"></i>
+                    <h3 class="text-muted mt-3">No notifications</h3>
+                    <p class="text-muted">You're all caught up! Check back later for updates.</p>
+                </div>
+            }
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cog text-primary me-2"></i>Notification Settings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                        <label class="form-check-label" for="emailNotifications">
+                            Email Notifications
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="eventReminders" checked>
+                        <label class="form-check-label" for="eventReminders">
+                            Event Reminders
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="registrationUpdates" checked>
+                        <label class="form-check-label" for="registrationUpdates">
+                            Registration Updates
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="systemAnnouncements" checked>
+                        <label class="form-check-label" for="systemAnnouncements">
+                            System Announcements
+                        </label>
+                    </div>
+                    <button class="btn btn-primary w-100">
+                        <i class="fas fa-save me-2"></i>Save Settings
+                    </button>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-question-circle text-info me-2"></i>Need Help?
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Having trouble with notifications or need assistance?</p>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-info w-100">
+                        <i class="fas fa-envelope me-2"></i>Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function markAsRead(event, announcementId) {
+    // Prevent the click from bubbling up
+    event.stopPropagation();
+    
+    const formData = new FormData();
+    formData.append('announcementId', announcementId);
+    formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+    
+    fetch('/Dashboard/MarkAnnouncementAsRead', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update the UI without reloading the page
+            const card = event.target.closest('.card');
+            if (card) {
+                card.classList.remove('border-primary');
+                card.classList.add('border-light');
+                
+                // Update the title styling
+                const title = card.querySelector('.card-title');
+                if (title) {
+                    title.classList.remove('fw-bold');
+                    title.classList.add('text-muted');
+                }
+                
+                // Remove the "New" badge
+                const badge = card.querySelector('.badge.bg-primary');
+                if (badge) {
+                    badge.remove();
+                }
+                
+                // Update the read/unread indicator
+                const indicator = card.querySelector('.fa-circle');
+                if (indicator) {
+                    indicator.classList.remove('fa-circle', 'text-primary');
+                    indicator.classList.add('fa-check-circle', 'text-success');
+                }
+                
+                // Update the read/unread text
+                const readStatus = card.querySelector('small.text-muted');
+                if (readStatus) {
+                    readStatus.innerHTML = '<i class="fas fa-check-circle text-success me-1"></i>Read';
+                }
+            }
+        } else {
+            console.error('Failed to mark as read:', data.message);
+            alert('Failed to mark as read: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Error marking announcement as read:', error);
+        alert('Error marking announcement as read. Please try again.');
+    });
+}
+</script>

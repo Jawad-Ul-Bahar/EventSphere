@@ -1,0 +1,195 @@
+@model collage.Controllers.MyEventsViewModel
+@{
+    ViewData["Title"] = "My Events";
+}
+
+<!-- Modern Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">My Events</li>
+                    </ol>
+                </nav>
+                <h1 class="page-title">My Events</h1>
+                <p class="page-description">@(Model.IsOrganizer ? "Manage your created events and track attendance" : "Track your event participation and history")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- Upcoming Events -->
+    @if (Model.UpcomingEvents.Any())
+    {
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="h4 fw-bold mb-4">
+                    <i class="bi bi-calendar-plus text-success me-2"></i>Upcoming Events
+                </h3>
+            </div>
+            @foreach (var registration in Model.UpcomingEvents)
+            {
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card shadow-sm h-100 border-success">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title mb-0">@(registration.Event?.Title ?? "Event Not Found")</h5>
+                                <span class="badge bg-success">UPCOMING</span>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        @(registration.Event?.Date.ToString("MMM dd, yyyy") ?? "N/A")
+                                    </small>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock me-1"></i>
+                                        @(registration.Event?.Time.ToString(@"hh\:mm") ?? "N/A")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt me-1"></i>
+                                    @(registration.Event?.Venue ?? "N/A")
+                                </small>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-person me-1"></i>
+                                    Organizer: @(registration.Event?.Organizer?.FullName ?? "N/A")
+                                </small>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Events" asp-action="Details" asp-route-id="@registration.EventId" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-eye me-1"></i>View Details
+                                </a>
+                                
+                                @if (Model.IsOrganizer)
+                                {
+                                    <a asp-controller="Events" asp-action="Edit" asp-route-id="@registration.EventId" 
+                                       class="btn btn-outline-warning btn-sm">
+                                        <i class="bi bi-pencil me-1"></i>Edit Event
+                                    </a>
+                                    
+                                    <a asp-controller="QRCode" asp-action="Attendance" asp-route-eventId="@registration.EventId" 
+                                       class="btn btn-outline-success btn-sm">
+                                        <i class="bi bi-clipboard-check me-1"></i>Attendance
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-action="Cancel" asp-route-registrationId="@registration.RegistrationId" 
+                                       class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-x me-1"></i>Cancel
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Past Events -->
+    @if (Model.PastEvents.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <h3 class="h4 fw-bold mb-4">
+                    <i class="bi bi-clock-history text-secondary me-2"></i>Past Events
+                </h3>
+            </div>
+            @foreach (var registration in Model.PastEvents)
+            {
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title mb-0">@(registration.Event?.Title ?? "Event Not Found")</h5>
+                                <span class="badge bg-secondary">COMPLETED</span>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        @(registration.Event?.Date.ToString("MMM dd, yyyy") ?? "N/A")
+                                    </small>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock me-1"></i>
+                                        @(registration.Event?.Time.ToString(@"hh\:mm") ?? "N/A")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt me-1"></i>
+                                    @(registration.Event?.Venue ?? "N/A")
+                                </small>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-person me-1"></i>
+                                    Organizer: @(registration.Event?.Organizer?.FullName ?? "N/A")
+                                </small>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Events" asp-action="Details" asp-route-id="@registration.EventId" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-eye me-1"></i>View Details
+                                </a>
+                                
+                                @if (Model.IsOrganizer)
+                                {
+                                    <a asp-controller="QRCode" asp-action="Attendance" asp-route-eventId="@registration.EventId" 
+                                       class="btn btn-outline-success btn-sm">
+                                        <i class="bi bi-clipboard-check me-1"></i>View Attendance
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Feedback" asp-action="Create" asp-route-eventId="@registration.EventId" 
+                                       class="btn btn-outline-success btn-sm">
+                                        <i class="bi bi-chat me-1"></i>Feedback
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (!Model.UpcomingEvents.Any() && !Model.PastEvents.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No events found</h3>
+            <p class="text-muted">@(Model.IsOrganizer ? "You haven't created any events yet." : "You haven't registered for any events yet.")</p>
+            <a asp-controller="@(Model.IsOrganizer ? "Events" : "Events")" asp-action="@(Model.IsOrganizer ? "Create" : "Index")" class="btn btn-primary mt-3">
+                <i class="bi bi-calendar me-2"></i>@(Model.IsOrganizer ? "Create Event" : "Browse Events")
+            </a>
+        </div>
+    }
+</div>

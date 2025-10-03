@@ -1,0 +1,185 @@
+@model List<collage.Controllers.CertificateManagementViewModel>
+@{
+    ViewData["Title"] = "Certificate Management";
+    Layout = "_OrganizationLayout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="bi bi-award me-2"></i>Certificate Management</h3>
+                </div>
+                <div class="admin-card-body">
+                    <p class="text-muted mb-4">Manage certificates for students who attended your events. You can only upload certificates for students who have paid their fees.</p>
+                    
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Event</th>
+                                        <th>Attended</th>
+                                        <th>Fee Status</th>
+                                        <th>Certificate</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0">
+                                                        <i class="bi bi-person-circle text-primary" style="font-size: 1.5rem;"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-3">
+                                                        <div class="fw-bold">@item.StudentName</div>
+                                                        <small class="text-muted">@item.StudentEmail</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="fw-bold">@item.EventTitle</div>
+                                                <small class="text-muted">@item.EventDate.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-success">
+                                                    <i class="bi bi-check-circle me-1"></i>Present
+                                                </span>
+                                                <br>
+                                                <small class="text-muted">@item.AttendedAt.ToString("MMM dd, HH:mm")</small>
+                                            </td>
+                                            <td>
+                                                @if (item.CertificateFee == "Paid")
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check-circle me-1"></i>Paid
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">
+                                                        <i class="bi bi-exclamation-circle me-1"></i>Unpaid
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.HasCertificate && !string.IsNullOrEmpty(item.CertificateUrl))
+                                                {
+                                                    <span class="badge bg-info">
+                                                        <i class="bi bi-file-earmark-pdf me-1"></i>Available
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">
+                                                        <i class="bi bi-file-earmark-x me-1"></i>Not Available
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    @if (item.CertificateFee == "Paid")
+                                                    {
+                                                        @if (item.HasCertificate && !string.IsNullOrEmpty(item.CertificateUrl))
+                                                        {
+                                                            <a href="@item.CertificateUrl" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                                <i class="bi bi-eye me-1"></i>View
+                                                            </a>
+                                                            <a href="@item.CertificateUrl" download class="btn btn-sm btn-outline-success">
+                                                                <i class="bi bi-download me-1"></i>Download
+                                                            </a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a asp-action="UploadCertificate" asp-route-eventId="@item.EventId" asp-route-studentId="@item.StudentId" 
+                                                               class="btn btn-sm btn-primary">
+                                                                <i class="bi bi-cloud-upload me-1"></i>Upload Certificate
+                                                            </a>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="button" class="btn btn-sm btn-outline-warning" 
+                                                                onclick="updateFeeStatus(@item.EventId, @item.StudentId, 'Paid')">
+                                                            <i class="bi bi-credit-card me-1"></i>Mark as Paid
+                                                        </button>
+                                                    }
+                                                    
+                                                    @if (item.CertificateFee == "Paid")
+                                                    {
+                                                        <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                                onclick="updateFeeStatus(@item.EventId, @item.StudentId, 'Unpaid')">
+                                                            <i class="bi bi-x-circle me-1"></i>Mark as Unpaid
+                                                        </button>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-award display-1 text-muted"></i>
+                            <h4 class="mt-3">No Attendees Found</h4>
+                            <p class="text-muted">No students have attended your events yet. Certificates will appear here once students attend your events.</p>
+                            <a asp-action="Events" class="btn btn-primary">
+                                <i class="bi bi-calendar-event me-1"></i>View Your Events
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function updateFeeStatus(eventId, studentId, feeStatus) {
+            if (confirm(`Are you sure you want to mark this certificate fee as ${feeStatus}?`)) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("UpdateCertificateFee")';
+                
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                
+                const fields = [
+                    { name: 'eventId', value: eventId },
+                    { name: 'studentId', value: studentId },
+                    { name: 'feeStatus', value: feeStatus },
+                    { name: '__RequestVerificationToken', value: token }
+                ];
+                
+                fields.forEach(field => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = field.name;
+                    input.value = field.value;
+                    form.appendChild(input);
+                });
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        $(document).ready(function() {
+            if ($.fn.DataTable) {
+                $('.table').DataTable({
+                    "pageLength": 25,
+                    "order": [[2, "desc"]]
+                });
+            }
+        });
+    </script>
+}

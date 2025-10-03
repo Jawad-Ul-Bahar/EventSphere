@@ -1,0 +1,134 @@
+@model List<collage.Controllers.UserCertificateViewModel>
+@{
+    ViewData["Title"] = "My Certificates";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="bi bi-award me-2"></i>My Certificates</h3>
+                </div>
+                <div class="admin-card-body">
+                    <p class="text-muted mb-4">View and download your certificates for events you have attended.</p>
+                    
+                    @if (Model.Any())
+                    {
+                        <div class="row">
+                            @foreach (var certificate in Model)
+                            {
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <h5 class="card-title">@certificate.EventTitle</h5>
+                                                @if (certificate.CertificateFee == "Paid" && certificate.HasCertificate)
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check-circle me-1"></i>Available
+                                                    </span>
+                                                }
+                                                else if (certificate.CertificateFee == "Paid" && !certificate.HasCertificate)
+                                                {
+                                                    <span class="badge bg-warning">
+                                                        <i class="bi bi-clock me-1"></i>Processing
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">
+                                                        <i class="bi bi-exclamation-circle me-1"></i>Unpaid
+                                                    </span>
+                                                }
+                                            </div>
+                                            
+                                            <p class="card-text text-muted small">
+                                                <i class="bi bi-calendar me-1"></i>@certificate.EventDate.ToString("MMM dd, yyyy")<br>
+                                                <i class="bi bi-person me-1"></i>@certificate.OrganizerName<br>
+                                                <i class="bi bi-clock me-1"></i>Attended: @certificate.AttendedAt.ToString("MMM dd, HH:mm")
+                                            </p>
+
+                                            @if (certificate.IssuedOn.HasValue)
+                                            {
+                                                <p class="card-text small">
+                                                    <i class="bi bi-award me-1"></i>Issued: @certificate.IssuedOn.Value.ToString("MMM dd, yyyy")
+                                                </p>
+                                            }
+
+                                            @if (certificate.DownloadedOn.HasValue)
+                                            {
+                                                <p class="card-text small text-success">
+                                                    <i class="bi bi-download me-1"></i>Downloaded: @certificate.DownloadedOn.Value.ToString("MMM dd, yyyy")
+                                                </p>
+                                            }
+                                        </div>
+                                        
+                                        <div class="card-footer">
+                                            @if (certificate.CertificateFee == "Paid" && certificate.HasCertificate && !string.IsNullOrEmpty(certificate.CertificateUrl))
+                                            {
+                                                <div class="d-grid gap-2">
+                                                    <a href="@certificate.CertificateUrl" target="_blank" class="btn btn-outline-primary btn-sm">
+                                                        <i class="bi bi-eye me-1"></i>View Certificate
+                                                    </a>
+                                                    <form asp-action="DownloadCertificate" method="post" class="d-inline">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="certificateId" value="@certificate.EventId" />
+                                                        <button type="submit" class="btn btn-success btn-sm w-100">
+                                                            <i class="bi bi-download me-1"></i>Download Certificate
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            }
+                                            else if (certificate.CertificateFee == "Paid" && !certificate.HasCertificate)
+                                            {
+                                                <div class="alert alert-info mb-0">
+                                                    <i class="bi bi-info-circle me-1"></i>
+                                                    <small>Certificate is being processed. Please check back later.</small>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="alert alert-warning mb-0">
+                                                    <i class="bi bi-exclamation-triangle me-1"></i>
+                                                    <small><strong>Unpaid</strong> - Please pay your fee to get your certificate.</small>
+                                                    <br>
+                                                    <small class="text-muted">Contact the organizer: @certificate.OrganizerName</small>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-award display-1 text-muted"></i>
+                            <h4 class="mt-3">No Certificates Yet</h4>
+                            <p class="text-muted">You haven't attended any events yet. Certificates will appear here once you attend events and pay the required fees.</p>
+                            <a asp-controller="Events" asp-action="Index" class="btn btn-primary">
+                                <i class="bi bi-calendar-event me-1"></i>Browse Events
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.alert {
+    font-size: 0.875rem;
+}
+</style>

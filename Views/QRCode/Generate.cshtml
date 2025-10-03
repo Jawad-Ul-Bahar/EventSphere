@@ -1,0 +1,144 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Event QR Code";
+    var eventEntity = ViewBag.Event as collage.Models.Event;
+    var qrCodeData = ViewBag.QRCodeData as string;
+    var qrCodeImage = ViewBag.QRCodeImage as string;
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-6 fw-bold">
+                    <i class="fas fa-qrcode text-primary me-3"></i>Event QR Code
+                </h1>
+                <p class="lead text-muted">Your personal QR code for event check-in</p>
+            </div>
+
+            <!-- Event Info Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-calendar-check me-2"></i>@eventEntity?.Title
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                @eventEntity?.Date.ToString("MMM dd, yyyy")
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>
+                                @eventEntity?.Time.ToString(@"hh\:mm")
+                            </small>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            @eventEntity?.Venue
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Code Card -->
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title mb-4">
+                        <i class="fas fa-qrcode me-2"></i>Your Check-in QR Code
+                    </h5>
+                    
+                    @if (!string.IsNullOrEmpty(qrCodeImage))
+                    {
+                        <div class="mb-4">
+                            <img src="data:image/png;base64,@qrCodeImage" 
+                                 alt="QR Code" 
+                                 class="img-fluid border rounded" 
+                                 style="max-width: 300px;" />
+                        </div>
+                    }
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>How to use:</strong>
+                        <ul class="list-unstyled mt-2 mb-0">
+                            <li>• Show this QR code to event organizers for check-in</li>
+                            <li>• QR code is always valid for this event</li>
+                            <li>• Keep this QR code secure - don't share it with others</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4">
+                        <button onclick="printQRCode()" class="btn btn-primary me-2">
+                            <i class="fas fa-print me-1"></i>Print QR Code
+                        </button>
+                        <button onclick="downloadQRCode()" class="btn btn-outline-primary">
+                            <i class="fas fa-download me-1"></i>Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-body">
+                    <h6 class="card-title">
+                        <i class="fas fa-lightbulb me-2"></i>Check-in Instructions
+                    </h6>
+                    <ol class="mb-0">
+                        <li>Arrive at the event venue on time</li>
+                        <li>Find the check-in desk or organizer</li>
+                        <li>Show this QR code to the organizer</li>
+                        <li>They will scan it to mark your attendance</li>
+                        <li>Keep your phone charged or print the QR code as backup</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-controller="Events" asp-action="Details" asp-route-id="@eventEntity?.EventId" 
+                   class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Event
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function printQRCode() {
+    window.print();
+}
+
+function downloadQRCode() {
+    @if (!string.IsNullOrEmpty(qrCodeImage))
+    {
+        <text>
+        const link = document.createElement('a');
+        link.href = 'data:image/png;base64,@qrCodeImage';
+        link.download = 'event-qr-code-@(eventEntity?.EventId).png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        </text>
+    }
+}
+</script>
+
+<style>
+@@media print {
+    .btn, .alert {
+        display: none !important;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+}
+</style>

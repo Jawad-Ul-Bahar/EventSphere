@@ -1,0 +1,164 @@
+@model collage.Controllers.FeedbackViewModel
+@{
+    ViewData["Title"] = "Provide Feedback";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-comment me-2"></i>Event Feedback
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <h5 class="fw-bold">@Model.EventTitle</h5>
+                        <p class="text-muted">Please share your experience and help us improve future events.</p>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <input type="hidden" asp-for="EventId" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Overall Rating -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Overall Rating *</label>
+                            <div class="rating-input">
+                                <div class="d-flex gap-2">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <button type="button" class="btn btn-outline-warning rating-star" data-rating="@i">
+                                            <i class="fas fa-star"></i>
+                                        </button>
+                                    }
+                                </div>
+                                <input type="hidden" asp-for="Rating" id="ratingValue" />
+                                <span asp-validation-for="Rating" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Ratings -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="VenueRating" class="form-label">Venue Rating</label>
+                                <select asp-for="VenueRating" class="form-select">
+                                    <option value="">Select rating</option>
+                                    <option value="1">1 - Poor</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="5">5 - Excellent</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CoordinationRating" class="form-label">Coordination Rating</label>
+                                <select asp-for="CoordinationRating" class="form-select">
+                                    <option value="">Select rating</option>
+                                    <option value="1">1 - Poor</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="5">5 - Excellent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="TechnicalRating" class="form-label">Technical Rating</label>
+                                <select asp-for="TechnicalRating" class="form-select">
+                                    <option value="">Select rating</option>
+                                    <option value="1">1 - Poor</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="5">5 - Excellent</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="HospitalityRating" class="form-label">Hospitality Rating</label>
+                                <select asp-for="HospitalityRating" class="form-select">
+                                    <option value="">Select rating</option>
+                                    <option value="1">1 - Poor</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="5">5 - Excellent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Comments -->
+                        <div class="mb-4">
+                            <label asp-for="Comments" class="form-label">Comments</label>
+                            <textarea asp-for="Comments" class="form-control" rows="4" 
+                                      placeholder="Please share your thoughts about the event..."></textarea>
+                            <span asp-validation-for="Comments" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId" 
+                               class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Event
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Star rating functionality
+        document.querySelectorAll('.rating-star').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.dataset.rating);
+                document.getElementById('ratingValue').value = rating;
+                
+                // Update visual state
+                document.querySelectorAll('.rating-star').forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.remove('btn-outline-warning');
+                        s.classList.add('btn-warning');
+                    } else {
+                        s.classList.remove('btn-warning');
+                        s.classList.add('btn-outline-warning');
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.dataset.rating);
+                document.querySelectorAll('.rating-star').forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.add('btn-warning');
+                        s.classList.remove('btn-outline-warning');
+                    }
+                });
+            });
+        });
+        
+        // Reset on mouse leave
+        document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+            const currentRating = document.getElementById('ratingValue').value;
+            document.querySelectorAll('.rating-star').forEach((s, index) => {
+                if (index < currentRating) {
+                    s.classList.add('btn-warning');
+                    s.classList.remove('btn-outline-warning');
+                } else {
+                    s.classList.remove('btn-warning');
+                    s.classList.add('btn-outline-warning');
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Upload Photo";
+    Layout = "_OrganizationLayout";
+    var events = ViewBag.Events;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="bi bi-cloud-upload me-2"></i>Upload Event Photo</h3>
+                </div>
+                <div class="admin-card-body">
+                    <p class="text-muted mb-4">Upload photos for your events. Photos will be reviewed by admin before appearing in the gallery.</p>
+                    
+                    <!-- Debug info -->
+                    <div class="alert alert-info">
+                        <strong>Debug Info:</strong><br>
+                        ViewBag.Events is null: @(ViewBag.Events == null)<br>
+                        Events count: @(ViewBag.Events?.Count ?? 0)<br>
+                        Events type: @(ViewBag.Events?.GetType().Name ?? "null")
+                    </div>
+                    
+                    <form asp-action="UploadPhoto" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="eventId" class="form-label">Select Event *</label>
+                                    <select id="eventId" name="eventId" class="form-select" required>
+                                        <option value="">Choose an event...</option>
+                                        @if (events != null && events.Count > 0)
+                                        {
+                                            @foreach (dynamic eventItem in events)
+                                            {
+                                                <option value="@eventItem.EventId">
+                                                    @eventItem.Title - @eventItem.Date.ToString("MMM dd, yyyy") (@eventItem.Venue) 
+                                                    @if (!eventItem.IsApproved)
+                                                    {
+                                                        <text>[Pending Approval]</text>
+                                                    }
+                                                </option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="title" class="form-label">Photo Title *</label>
+                                    <input type="text" id="title" name="title" class="form-control" 
+                                           placeholder="Enter photo title" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea id="description" name="description" class="form-control" rows="3" 
+                                      placeholder="Optional description of the photo"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="file" class="form-label">Select Photo *</label>
+                            <input type="file" id="file" name="file" class="form-control" 
+                                   accept="image/*" required>
+                            <div class="form-text">
+                                Supported formats: JPEG, PNG, GIF, WebP. Maximum size: 5MB
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Gallery" class="btn btn-secondary me-md-2">
+                                <i class="bi bi-arrow-left me-1"></i>Back to Gallery
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-cloud-upload me-1"></i>Upload Photo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (events == null || events.Count == 0)
+{
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>No Events Available</strong><br>
+                    You need to have events before you can upload photos. Create an event first.
+                    <a asp-action="CreateEvent" class="btn btn-sm btn-warning ms-2">
+                        <i class="bi bi-plus-circle me-1"></i>Create Event
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

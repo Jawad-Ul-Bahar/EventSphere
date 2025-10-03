@@ -1,0 +1,438 @@
+@{
+    ViewData["Title"] = "SMTP Email Management";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active">SMTP Management</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">SMTP Email Management</h4>
+                <p class="text-muted">Manage and send email notifications through SMTP</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Stats Cards -->
+    <div class="row mb-4" id="emailStats">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0" id="totalUsers">-</h3>
+                            <p class="mb-0">Total Users</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-people fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0" id="organizerCount">-</h3>
+                            <p class="mb-0">Organizers</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-person-gear fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h3 class="mb-0" id="participantCount">-</h3>
+                                <p class="mb-0">Participants</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="bi bi-person fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0" id="totalEvents">-</h3>
+                            <p class="mb-0">Total Events</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-calendar-event fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Test Email Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-envelope me-2"></i>Test Email
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Send a test email to verify SMTP configuration</p>
+                    <button type="button" class="btn btn-primary" onclick="sendTestEmail()">
+                        <i class="bi bi-send me-2"></i>Send Test Email
+                    </button>
+                    <div id="testEmailResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMTP Connection Test -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-wifi me-2"></i>SMTP Connection Test
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Test SMTP server connection</p>
+                    <button type="button" class="btn btn-success" onclick="testSmtpConnection()">
+                        <i class="bi bi-wifi me-2"></i>Test Connection
+                    </button>
+                    <div id="connectionTestResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <!-- Bulk Email Section -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-envelope-open me-2"></i>Bulk Email
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="bulkEmailForm">
+                            <div class="mb-3">
+                                <label for="bulkTitle" class="form-label">Email Title</label>
+                                <input type="text" class="form-control" id="bulkTitle" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bulkMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="bulkMessage" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bulkType" class="form-label">Email Type</label>
+                                <select class="form-select" id="bulkType" required>
+                                    <option value="info">Information</option>
+                                    <option value="success">Success</option>
+                                    <option value="warning">Warning</option>
+                                    <option value="error">Error</option>
+                                    <option value="system">System</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bulkTarget" class="form-label">Target Audience</label>
+                                <select class="form-select" id="bulkTarget" required>
+                                    <option value="all">All Users</option>
+                                    <option value="organizers">Organizers Only</option>
+                                    <option value="participants">Participants Only</option>
+                                    <option value="admins">Admins Only</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-info">
+                                <i class="bi bi-send me-2"></i>Send Bulk Email
+                            </button>
+                        </form>
+                        <div id="bulkEmailResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Announcement -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-megaphone me-2"></i>System Announcement
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="announcementForm">
+                            <div class="mb-3">
+                                <label for="announcementTitle" class="form-label">Announcement Title</label>
+                                <input type="text" class="form-control" id="announcementTitle" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="announcementMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="announcementMessage" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="announcementTarget" class="form-label">Target Audience</label>
+                                <select class="form-select" id="announcementTarget" required>
+                                    <option value="all">All Users</option>
+                                    <option value="organizers">Organizers Only</option>
+                                    <option value="participants">Participants Only</option>
+                                    <option value="admins">Admins Only</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-megaphone me-2"></i>Send Announcement
+                            </button>
+                        </form>
+                        <div id="announcementResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Organizer"))
+    {
+        <!-- Event Email Section -->
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-calendar-event me-2"></i>Event Email
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="eventEmailForm">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="eventSelect" class="form-label">Select Event</label>
+                                    <select class="form-select" id="eventSelect" required>
+                                        <option value="">Choose an event...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="emailType" class="form-label">Email Type</label>
+                                    <select class="form-select" id="emailType" required>
+                                        <option value="reminder">Event Reminder</option>
+                                        <option value="update">Event Update</option>
+                                        <option value="cancellation">Event Cancellation</option>
+                                        <option value="confirmation">Registration Confirmation</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="customMessage" class="form-label">Custom Message (Optional)</label>
+                                    <textarea class="form-control" id="customMessage" rows="2" placeholder="Leave empty to use default message"></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-secondary">
+                                <i class="bi bi-send me-2"></i>Send Event Email
+                            </button>
+                        </form>
+                        <div id="eventEmailResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEmailStats();
+            loadEvents();
+        });
+
+        function loadEmailStats() {
+            fetch('/Smtp/EmailStats')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('totalUsers').textContent = data.data.totalUsers;
+                        document.getElementById('organizerCount').textContent = data.data.organizerCount;
+                        document.getElementById('participantCount').textContent = data.data.participantCount;
+                        document.getElementById('totalEvents').textContent = data.data.totalEvents;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading email stats:', error);
+                });
+        }
+
+        function loadEvents() {
+            const eventSelect = document.getElementById('eventSelect');
+            if (eventSelect) {
+                fetch('/Smtp/GetEvents')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Clear existing options
+                            eventSelect.innerHTML = '<option value="">Choose an event...</option>';
+                            
+                            // Add events from API
+                            data.data.forEach(event => {
+                                const option = document.createElement('option');
+                                option.value = event.eventId;
+                                option.textContent = `${event.title} - ${new Date(event.date).toLocaleDateString()} (${event.venue})`;
+                                eventSelect.appendChild(option);
+                            });
+                        } else {
+                            console.error('Error loading events:', data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading events:', error);
+                    });
+            }
+        }
+
+        function sendTestEmail() {
+            const resultDiv = document.getElementById('testEmailResult');
+            resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div>Sending test email...';
+
+            fetch('/Smtp/TestEmail')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        resultDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                    } else {
+                        resultDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                    }
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+                });
+        }
+
+        function testSmtpConnection() {
+            const resultDiv = document.getElementById('connectionTestResult');
+            resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div>Testing connection...';
+
+            fetch('/Smtp/TestSmtpConnection')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        resultDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                    } else {
+                        resultDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                    }
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+                });
+        }
+
+        // Bulk Email Form
+        document.getElementById('bulkEmailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const resultDiv = document.getElementById('bulkEmailResult');
+            resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div>Sending bulk email...';
+
+            const formData = new FormData();
+            formData.append('title', document.getElementById('bulkTitle').value);
+            formData.append('message', document.getElementById('bulkMessage').value);
+            formData.append('type', document.getElementById('bulkType').value);
+            formData.append('targetType', document.getElementById('bulkTarget').value);
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+            fetch('/Smtp/SendBulkEmail', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                    document.getElementById('bulkEmailForm').reset();
+                } else {
+                    resultDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            });
+        });
+
+        // System Announcement Form
+        document.getElementById('announcementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const resultDiv = document.getElementById('announcementResult');
+            resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div>Sending announcement...';
+
+            const formData = new FormData();
+            formData.append('title', document.getElementById('announcementTitle').value);
+            formData.append('message', document.getElementById('announcementMessage').value);
+            formData.append('targetType', document.getElementById('announcementTarget').value);
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+            fetch('/Smtp/SendSystemAnnouncement', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                    document.getElementById('announcementForm').reset();
+                } else {
+                    resultDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            });
+        });
+
+        // Event Email Form
+        document.getElementById('eventEmailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const resultDiv = document.getElementById('eventEmailResult');
+            resultDiv.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div>Sending event email...';
+
+            const formData = new FormData();
+            formData.append('eventId', document.getElementById('eventSelect').value);
+            formData.append('emailType', document.getElementById('emailType').value);
+            formData.append('customMessage', document.getElementById('customMessage').value);
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+            fetch('/Smtp/SendEventEmail', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                    document.getElementById('eventEmailForm').reset();
+                } else {
+                    resultDiv.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            });
+        });
+    </script>
+}

@@ -1,0 +1,158 @@
+@model List<collage.Models.Event>
+@{
+    ViewData["Title"] = "Manage Events";
+    Layout = "_AdminLayout";
+}
+
+<!-- Events Management -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3><i class="bi bi-calendar-event me-2"></i>All Events</h3>
+        <span class="badge bg-primary">@Model.Count events</span>
+    </div>
+    <div class="admin-card-body">
+        <div class="admin-table">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Organizer</th>
+                        <th>Date & Time</th>
+                        <th>Venue</th>
+                        <th>Status</th>
+                        <th>Registrations</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                        @foreach (var eventItem in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div>
+                                        <div class="fw-bold">@eventItem.Title</div>
+                                        <small class="text-muted">@eventItem.Category</small>
+                                    </div>
+                                </td>
+                                <td>@eventItem.Organizer.FullName</td>
+                                <td>
+                                    <div>@eventItem.Date.ToString("MMM dd, yyyy")</div>
+                                    <small class="text-muted">@eventItem.Time.ToString(@"hh\:mm")</small>
+                                </td>
+                                <td>@eventItem.Venue</td>
+                                <td>
+                                    @if (eventItem.IsApproved)
+                                    {
+                                        <span class="badge bg-success">APPROVED</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">PENDING</span>
+                                    }
+                                    @if (!eventItem.IsActive)
+                                    {
+                                        <span class="badge bg-secondary ms-1">INACTIVE</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (eventItem.EventSeating != null)
+                                    {
+                                        <div>@eventItem.EventSeating.SeatsBooked / @eventItem.EventSeating.TotalSeats</div>
+                                        <div class="progress mt-1" style="height: 5px;">
+                                            <div class="progress-bar" role="progressbar" 
+                                                 style="width: @((double)eventItem.EventSeating.SeatsBooked / eventItem.EventSeating.TotalSeats * 100)%">
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">N/A</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-controller="Events" asp-action="Details" asp-route-id="@eventItem.EventId" 
+                                           class="btn btn-primary btn-sm mb-1">
+                                            <i class="bi bi-eye me-1"></i>View
+                                        </a>
+                                        
+                                        <div class="dropdown d-inline-block">
+                                            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" 
+                                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="bi bi-gear me-1"></i>Actions
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                @if (!eventItem.IsApproved)
+                                                {
+                                                    <li>
+                                                        <form asp-action="ApproveEvent" method="post" class="d-inline w-100">
+                                                            <input type="hidden" name="eventId" value="@eventItem.EventId" />
+                                                            <button type="submit" class="dropdown-item text-success">
+                                                                <i class="bi bi-check me-2"></i>Approve Event
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    <li>
+                                                        <form asp-action="RejectEvent" method="post" class="d-inline w-100">
+                                                            <input type="hidden" name="eventId" value="@eventItem.EventId" />
+                                                            <button type="submit" class="dropdown-item text-danger" 
+                                                                    onclick="return confirm('Are you sure you want to reject this event?')">
+                                                                <i class="bi bi-x me-2"></i>Reject Event
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                }
+                                                
+                                                @if (eventItem.IsActive)
+                                                {
+                                                    <li>
+                                                        <form asp-action="ToggleEventStatus" method="post" class="d-inline w-100">
+                                                            <input type="hidden" name="eventId" value="@eventItem.EventId" />
+                                                            <button type="submit" class="dropdown-item text-warning" 
+                                                                    onclick="return confirm('Are you sure you want to deactivate this event?')">
+                                                                <i class="bi bi-pause me-2"></i>Deactivate Event
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    <li>
+                                                        <form asp-action="ToggleEventStatus" method="post" class="d-inline w-100">
+                                                            <input type="hidden" name="eventId" value="@eventItem.EventId" />
+                                                            <button type="submit" class="dropdown-item text-success" 
+                                                                    onclick="return confirm('Are you sure you want to activate this event?')">
+                                                                <i class="bi bi-play me-2"></i>Activate Event
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Initialize DataTable if available
+        $(document).ready(function() {
+            if ($.fn.DataTable) {
+                $('#dataTable').DataTable({
+                    "pageLength": 25,
+                    "order": [[2, "desc"]]
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,188 @@
+@model collage.Controllers.EventViewModel
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="page-title">Create New Event</h1>
+                <p class="page-description">Create and manage your event on EventSphere</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-plus me-2"></i>Create New Event
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Event Title *</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter event title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Category" class="form-label">Category *</label>
+                                <select asp-for="Category" class="form-select">
+                                    <option value="">Select Category</option>
+                                    <option value="Technical">Technical</option>
+                                    <option value="Cultural">Cultural</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Workshop">Workshop</option>
+                                    <option value="Seminar">Seminar</option>
+                                    <option value="Competition">Competition</option>
+                                    <option value="Conference">Conference</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span asp-validation-for="Category" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="MaxParticipants" class="form-label">Maximum Participants *</label>
+                                <input asp-for="MaxParticipants" class="form-control" type="number" min="1" max="1000" />
+                                <span asp-validation-for="MaxParticipants" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Date" class="form-label">Event Date *</label>
+                                <input asp-for="Date" class="form-control" type="date" />
+                                <span asp-validation-for="Date" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Time" class="form-label">Event Time *</label>
+                                <input asp-for="Time" class="form-control" type="time" />
+                                <span asp-validation-for="Time" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Venue" class="form-label">Venue *</label>
+                            <input asp-for="Venue" class="form-control" placeholder="Enter venue location" />
+                            <span asp-validation-for="Venue" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Event Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="6" placeholder="Enter detailed event description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageFile" class="form-label">Event Image</label>
+                            <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+                            <div class="form-text">Upload an image for your event (JPG, PNG, GIF - Max 5MB)</div>
+                            <span asp-validation-for="ImageFile" class="text-danger"></span>
+                        </div>
+
+                        <!-- Fee Management Section -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-currency-rupee me-2"></i>Fee Management
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-check">
+                                            <input asp-for="IsFree" class="form-check-input" type="checkbox" id="isFree" onchange="toggleFeeFields()">
+                                            <label class="form-check-label" for="isFree">
+                                                This is a free event
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="feeFields" style="display: none;">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="RegistrationFee" class="form-label">Registration Fee (PKR)</label>
+                                            <input asp-for="RegistrationFee" class="form-control" type="number" step="0.01" min="0" placeholder="0.00" />
+                                            <span asp-validation-for="RegistrationFee" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label asp-for="CertificateFee" class="form-label">Certificate Fee (PKR)</label>
+                                            <input asp-for="CertificateFee" class="form-control" type="number" step="0.01" min="0" placeholder="0.00" />
+                                            <span asp-validation-for="CertificateFee" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 mb-3">
+                                            <div class="form-check">
+                                                <input asp-for="CertificateFeeRequired" class="form-check-input" type="checkbox" id="certificateFeeRequired">
+                                                <label class="form-check-label" for="certificateFeeRequired">
+                                                    Certificate fee is required for this event
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Back to Events
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-2"></i>Create Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Set minimum date to today
+        document.getElementById('Date').min = new Date().toISOString().split('T')[0];
+        
+        // Set default time to current time + 1 hour
+        const now = new Date();
+        now.setHours(now.getHours() + 1);
+        document.getElementById('Time').value = now.toTimeString().slice(0, 5);
+
+        // Toggle fee fields based on IsFree checkbox
+        function toggleFeeFields() {
+            const isFree = document.getElementById('isFree').checked;
+            const feeFields = document.getElementById('feeFields');
+            
+            if (isFree) {
+                feeFields.style.display = 'none';
+                // Clear fee fields when event is free
+                document.getElementById('RegistrationFee').value = '';
+                document.getElementById('CertificateFee').value = '';
+                document.getElementById('certificateFeeRequired').checked = false;
+            } else {
+                feeFields.style.display = 'block';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleFeeFields();
+        });
+    </script>
+}

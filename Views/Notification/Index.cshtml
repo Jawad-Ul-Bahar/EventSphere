@@ -1,0 +1,175 @@
+@model List<collage.Models.UserNotification>
+@{
+    ViewData["Title"] = "My Notifications";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="display-6 fw-bold">
+                    <i class="fas fa-bell text-primary me-3"></i>My Notifications
+                </h1>
+                <div>
+                    <button id="markAllReadBtn" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-check-double me-2"></i>Mark All as Read
+                    </button>
+                    <span id="unreadCount" class="badge bg-danger fs-6"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var notification in Model)
+            {
+                <div class="col-12 mb-3">
+                    <div class="card @(notification.IsRead ? "border-light" : "border-primary") @(notification.Priority == 3 ? "border-danger" : notification.Priority == 2 ? "border-warning" : "")">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0 me-3">
+                                    @if (notification.Type == "info")
+                                    {
+                                        <i class="fas fa-info-circle text-info fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "success")
+                                    {
+                                        <i class="fas fa-check-circle text-success fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "warning")
+                                    {
+                                        <i class="fas fa-exclamation-triangle text-warning fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "error")
+                                    {
+                                        <i class="fas fa-exclamation-circle text-danger fa-2x"></i>
+                                    }
+                                    else if (notification.Type == "event")
+                                    {
+                                        <i class="fas fa-calendar text-primary fa-2x"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="@(notification.IconClass ?? "fas fa-bell") text-primary fa-2x"></i>
+                                    }
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0 @(notification.IsRead ? "text-muted" : "fw-bold")">@notification.Title</h5>
+                                        <div>
+                                            @if (notification.Priority == 3)
+                                            {
+                                                <span class="badge bg-danger">Urgent</span>
+                                            }
+                                            else if (notification.Priority == 2)
+                                            {
+                                                <span class="badge bg-warning">High</span>
+                                            }
+                                            @if (!notification.IsRead)
+                                            {
+                                                <span class="badge bg-primary">New</span>
+                                            }
+                                        </div>
+                                    </div>
+                                    <p class="card-text @(notification.IsRead ? "text-muted" : "")">@notification.Message</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-user me-1"></i>@(notification.Creator?.FullName ?? "System")
+                                            <i class="fas fa-clock ms-2 me-1"></i>@notification.CreatedAt.ToString("MMM dd, yyyy 'at' hh:mm")
+                                        </small>
+                                        <div>
+                                            @if (!string.IsNullOrEmpty(notification.ActionUrl))
+                                            {
+                                                <a href="@notification.ActionUrl" class="btn btn-sm btn-outline-primary me-2">
+                                                    @(notification.ActionText ?? "View Details")
+                                                </a>
+                                            }
+                                            @if (!notification.IsRead)
+                                            {
+                                                <button class="btn btn-sm btn-outline-success mark-read-btn" data-id="@notification.NotificationId">
+                                                    <i class="fas fa-check me-1"></i>Mark as Read
+                                                </button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-bell-slash text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No notifications</h3>
+            <p class="text-muted">You're all caught up! Check back later for updates.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Load unread count
+            loadUnreadCount();
+
+            // Mark individual notification as read
+            $('.mark-read-btn').click(function() {
+                var notificationId = $(this).data('id');
+                var button = $(this);
+                
+                $.post('@Url.Action("MarkAsRead", "Notification")', { id: notificationId })
+                    .done(function(response) {
+                        if (response.success) {
+                            button.closest('.card').removeClass('border-primary').addClass('border-light');
+                            button.closest('.card').find('.card-title').removeClass('fw-bold').addClass('text-muted');
+                            button.closest('.card').find('.card-text').addClass('text-muted');
+                            button.closest('.card').find('.badge.bg-primary').remove();
+                            button.remove();
+                            loadUnreadCount();
+                        }
+                    });
+            });
+
+            // Mark all as read
+            $('#markAllReadBtn').click(function() {
+                var button = $(this);
+                
+                $.post('@Url.Action("MarkAllAsRead", "Notification")')
+                    .done(function(response) {
+                        if (response.success) {
+                            $('.mark-read-btn').each(function() {
+                                $(this).closest('.card').removeClass('border-primary').addClass('border-light');
+                                $(this).closest('.card').find('.card-title').removeClass('fw-bold').addClass('text-muted');
+                                $(this).closest('.card').find('.card-text').addClass('text-muted');
+                                $(this).closest('.card').find('.badge.bg-primary').remove();
+                                $(this).remove();
+                            });
+                            loadUnreadCount();
+                        }
+                    });
+            });
+
+            function loadUnreadCount() {
+                $.get('@Url.Action("UnreadCount", "Notification")')
+                    .done(function(response) {
+                        $('#unreadCount').text(response.count);
+                        if (response.count > 0) {
+                            $('#unreadCount').show();
+                        } else {
+                            $('#unreadCount').hide();
+                        }
+                    });
+            }
+
+            // Auto-refresh unread count every 30 seconds
+            setInterval(loadUnreadCount, 30000);
+        });
+    </script>
+}

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>@ViewData["Title"] - EventSphere Admin</title>
+    <meta name="description" content="EventSphere Admin Panel - Manage your college events and activities">
+    <meta name="keywords" content="admin, events, college, management">
+
+    <!-- Favicons -->
+    <link href="~/assets/img/favicon.png" rel="icon">
+    <link href="~/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="~/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="~/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="~/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+    <!-- Main CSS File - NiceSchool Template with EventSphere customizations -->
+    <link href="~/assets/css/main-niceschool.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-mobile-responsive.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-page">
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Admin Sidebar -->
+    <nav id="admin-sidebar" class="admin-sidebar">
+        <div class="sidebar-header">
+            <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center">
+                <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                <h1 class="sitename">EventSphere</h1>
+            </a>
+            <div class="admin-badge">
+                <i class="bi bi-shield-check"></i>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="sidebar-content">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Users" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Users" ? "active" : "")">
+                        <i class="bi bi-people"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Events" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Events" ? "active" : "")">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>Events</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Announcements" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Announcements" ? "active" : "")">
+                        <i class="bi bi-megaphone"></i>
+                        <span>Announcements</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Reports" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Reports" ? "active" : "")">
+                        <i class="bi bi-graph-up"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Certificates" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Certificates" ? "active" : "")">
+                        <i class="bi bi-award"></i>
+                        <span>Certificates</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="Gallery" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Gallery" ? "active" : "")">
+                        <i class="bi bi-images"></i>
+                        <span>Photo Gallery</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="FeedbackManagement" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "FeedbackManagement" ? "active" : "")">
+                        <i class="bi bi-chat-dots"></i>
+                        <span>Feedback Management</span>
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-divider"></div>
+
+            <ul class="nav flex-column">
+
+                <li class="nav-item">
+                    <a asp-controller="Admin" asp-action="CreateAnnouncement" class="nav-link">
+                        <i class="bi bi-plus-square"></i>
+                        <span>Create Announcement</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-divider"></div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link">
+                        <i class="bi bi-house"></i>
+                        <span>Back to Website</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="user-details">
+                    <div class="user-name">@User.Identity?.Name</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- Admin Header -->
+    <header id="admin-header" class="admin-header">
+        <div class="header-content">
+            <div class="header-left">
+                <button type="button" class="sidebar-toggle" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+            @*     <div class="page-title" style="height:20px;">
+                    <h1>@ViewData["Title"]</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index">Admin</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div> *@
+            <div class="header-right">
+                <!-- Notification Bell -->
+                <a asp-controller="Notification" asp-action="Index" class="btn btn-outline position-relative" title="Notifications">
+                    <i class="bi bi-bell" aria-hidden="true"></i>
+                    <span id="notificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="display: none;">
+                        0
+                    </span>
+                </a>
+                
+                <!-- Profile Button -->
+                <button type="button" class="btn btn-outline" data-bs-toggle="modal" data-bs-target="#profileModal" title="Profile">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-content">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Info"] != null)
+            {
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>@TempData["Info"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/vendor/php-email-form/validate.js"></script>
+    <script src="~/assets/vendor/aos/aos.js"></script>
+    <script src="~/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="~/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="~/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="~/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="~/assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+    <!-- Main JS File - NiceSchool Template -->
+    <script src="~/assets/js/main-niceschool.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <!-- Admin Panel Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load notification count
+            loadNotificationCount();
+            
+            // Auto-refresh notification count every 30 seconds
+            setInterval(loadNotificationCount, 30000);
+            
+            // Initialize admin panel functionality
+            initializeAdminPanel();
+        });
+
+        function initializeAdminPanel() {
+            // Sidebar toggle functionality
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('admin-sidebar');
+            const main = document.querySelector('.admin-main');
+            
+            // Create sidebar overlay for mobile
+            const sidebarOverlay = document.createElement('div');
+            sidebarOverlay.className = 'sidebar-overlay';
+            document.body.appendChild(sidebarOverlay);
+            
+            if (sidebarToggle && sidebar) {
+                sidebarToggle.addEventListener('click', function() {
+                    if (window.innerWidth < 1024) {
+                        // Mobile behavior
+                        sidebar.classList.toggle('show');
+                        sidebarOverlay.classList.toggle('show');
+                        document.body.classList.toggle('sidebar-open');
+                    } else {
+                        // Desktop behavior
+                        sidebar.classList.toggle('collapsed');
+                        main.classList.toggle('sidebar-collapsed');
+                    }
+                });
+                
+                // Close sidebar when clicking overlay
+                sidebarOverlay.addEventListener('click', function() {
+                    sidebar.classList.remove('show');
+                    sidebarOverlay.classList.remove('show');
+                    document.body.classList.remove('sidebar-open');
+                });
+                
+                // Close sidebar when clicking on nav links (mobile)
+                const navLinks = sidebar.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 1024) {
+                            sidebar.classList.remove('show');
+                            sidebarOverlay.classList.remove('show');
+                            document.body.classList.remove('sidebar-open');
+                        }
+                    });
+                });
+            }
+
+            // Auto-collapse sidebar on mobile
+            if (window.innerWidth < 1024) {
+                sidebar.classList.remove('collapsed');
+                main.classList.remove('sidebar-collapsed');
+            }
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth < 1024) {
+                    // Mobile behavior
+                    sidebar.classList.remove('collapsed');
+                    main.classList.remove('sidebar-collapsed');
+                    sidebar.classList.remove('show');
+                    sidebarOverlay.classList.remove('show');
+                    document.body.classList.remove('sidebar-open');
+                } else {
+                    // Desktop behavior
+                    sidebar.classList.remove('show');
+                    sidebarOverlay.classList.remove('show');
+                    document.body.classList.remove('sidebar-open');
+                }
+            });
+        }
+
+        function loadNotificationCount() {
+            fetch('@Url.Action("UnreadCount", "Notification")')
+                .then(response => response.json())
+                .then(data => {
+                    const badge = document.getElementById('notificationBadge');
+                    if (data.count > 0) {
+                        badge.textContent = data.count;
+                        badge.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    // Silently fail if user is not authenticated
+                });
+        }
+
+        // Profile Modal functionality
+        const profileModal = document.getElementById('profileModal');
+        if (profileModal) {
+            profileModal.addEventListener('show.bs.modal', function () {
+                loadProfileContent();
+            });
+        }
+
+        function loadProfileContent() {
+            fetch('@Url.Action("GetProfile", "Dashboard")')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('profileContent').innerHTML = html;
+                })
+                .catch(error => {
+                    document.getElementById('profileContent').innerHTML = '<div class="alert alert-danger">Failed to load profile. Please try again.</div>';
+                });
+        }
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+    
+    <!-- Validation Scripts -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="profileModalLabel">
+                        <i class="bi bi-person-gear me-2"></i>My Profile
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="profileContent">
+                        <!-- Profile content will be loaded here -->
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading profile...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

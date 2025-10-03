@@ -1,0 +1,806 @@
+/* 
+ * EventSphere Admin & Organization Panel - Mobile Responsive Styles
+ * Comprehensive mobile optimization for admin and organization panels
+ * Author: EventSphere Development Team
+ * Version: 1.0
+ */
+
+/* ========================================
+   MOBILE RESPONSIVE BREAKPOINTS
+   ======================================== */
+/* 
+ * Mobile: 320px - 767px
+ * Tablet: 768px - 1023px  
+ * Desktop: 1024px+
+ */
+
+/* ========================================
+   MOBILE SIDEBAR ENHANCEMENTS
+   ======================================== */
+
+/* Mobile Sidebar Overlay */
+@media (max-width: 1023px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1050;
+        box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .admin-sidebar.show {
+        transform: translateX(0);
+    }
+    
+    /* Sidebar Overlay */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Mobile Sidebar Toggle Button */
+    .sidebar-toggle {
+        display: block !important;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1060;
+        background: var(--accent-color);
+        color: white;
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+    
+    .sidebar-toggle:hover {
+        background: #c0392b;
+        transform: scale(1.05);
+    }
+    
+    .sidebar-toggle:active {
+        transform: scale(0.95);
+    }
+}
+
+/* ========================================
+   MOBILE HEADER ENHANCEMENTS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .admin-header {
+        left: 0 !important;
+        height: 60px;
+        padding: 0 15px;
+    }
+    
+    .header-content {
+        padding: 0 15px;
+        height: 100%;
+    }
+    
+    .header-left {
+        flex: 1;
+    }
+    
+    .header-right {
+        gap: 10px;
+    }
+    
+    .header-right .btn {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+        min-width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Hide page title on mobile */
+    .page-title {
+        display: none;
+    }
+}
+
+/* ========================================
+   MOBILE MAIN CONTENT AREA
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .admin-main {
+        margin-left: 0 !important;
+        margin-top: 60px;
+        min-height: calc(100vh - 60px);
+    }
+    
+    .admin-content {
+        padding: 20px 15px;
+        max-width: 100%;
+    }
+}
+
+/* ========================================
+   MOBILE STATISTICS CARDS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .stats-card {
+        margin-bottom: 15px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    
+    .stats-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+    
+    .stats-number {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+    
+    .stats-label {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .stats-card {
+        padding: 15px;
+        text-align: center;
+    }
+    
+    .stats-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+        margin: 0 auto 10px;
+    }
+    
+    .stats-number {
+        font-size: 1.6rem;
+    }
+    
+    .stats-label {
+        font-size: 0.8rem;
+    }
+}
+
+/* ========================================
+   MOBILE ADMIN CARDS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .admin-card {
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+    
+    .admin-card-header {
+        padding: 15px 20px;
+    }
+    
+    .admin-card-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .admin-card-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-card-header {
+        padding: 12px 15px;
+    }
+    
+    .admin-card-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .admin-card-body {
+        padding: 15px;
+    }
+}
+
+/* ========================================
+   MOBILE DATA TABLES
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .admin-table {
+        overflow-x: auto;
+        border-radius: 10px;
+    }
+    
+    .admin-table .table {
+        min-width: 600px;
+    }
+    
+    .admin-table .table th,
+    .admin-table .table td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .admin-table .table th {
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-table .table th,
+    .admin-table .table td {
+        padding: 10px 6px;
+        font-size: 0.85rem;
+    }
+    
+    .admin-table .table th {
+        font-size: 0.8rem;
+    }
+    
+    /* Stack table data vertically on very small screens */
+    .table-responsive-mobile {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .table-responsive-mobile .table {
+        margin-bottom: 0;
+        border-collapse: collapse;
+    }
+    
+    .table-responsive-mobile .table thead {
+        display: none;
+    }
+    
+    .table-responsive-mobile .table tbody,
+    .table-responsive-mobile .table tr,
+    .table-responsive-mobile .table td {
+        display: block;
+        width: 100%;
+    }
+    
+    .table-responsive-mobile .table tr {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        padding: 15px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .table-responsive-mobile .table td {
+        border: none;
+        padding: 8px 0;
+        text-align: left;
+        position: relative;
+        padding-left: 50%;
+    }
+    
+    .table-responsive-mobile .table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: 600;
+        color: var(--heading-color);
+        font-size: 0.85rem;
+    }
+}
+
+/* ========================================
+   MOBILE ACTION BUTTONS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .action-buttons {
+        flex-direction: column;
+        gap: 5px;
+        align-items: stretch;
+    }
+    
+    .btn-action {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .btn-action.btn-sm {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .action-buttons {
+        gap: 8px;
+    }
+    
+    .btn-action {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================
+   MOBILE QUICK ACTIONS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .quick-actions {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .quick-action-card {
+        padding: 20px;
+        border-radius: 10px;
+    }
+    
+    .quick-action-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+    
+    .quick-action-title {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .quick-action-description {
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 767px) {
+    .quick-actions {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .quick-action-card {
+        padding: 15px;
+    }
+    
+    .quick-action-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .quick-action-title {
+        font-size: 0.95rem;
+    }
+    
+    .quick-action-description {
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+    }
+}
+
+/* ========================================
+   MOBILE FORMS AND INPUTS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-control {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 12px 15px;
+        border-radius: 8px;
+    }
+    
+    .form-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .btn-lg {
+        padding: 15px 25px;
+        font-size: 1rem;
+    }
+    
+    .btn-sm {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .form-control {
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+    
+    .btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .btn-group .btn {
+        width: auto;
+        margin-bottom: 0;
+    }
+}
+
+/* ========================================
+   MOBILE MODALS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .modal-dialog {
+        margin: 10px;
+        max-width: calc(100% - 20px);
+    }
+    
+    .modal-content {
+        border-radius: 10px;
+    }
+    
+    .modal-header {
+        padding: 15px 20px;
+        border-radius: 10px 10px 0 0;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-footer {
+        padding: 15px 20px;
+        border-radius: 0 0 10px 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    .modal-dialog {
+        margin: 5px;
+        max-width: calc(100% - 10px);
+    }
+    
+    .modal-header {
+        padding: 12px 15px;
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
+    
+    .modal-footer {
+        padding: 12px 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+/* ========================================
+   MOBILE ALERTS AND NOTIFICATIONS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .alert {
+        padding: 12px 15px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+    
+    .alert-dismissible .btn-close {
+        padding: 12px 15px;
+    }
+}
+
+@media (max-width: 767px) {
+    .alert {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+    }
+}
+
+/* ========================================
+   MOBILE STATUS BADGES
+   ======================================== */
+
+@media (max-width: 767px) {
+    .status-badge {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        border-radius: 15px;
+    }
+}
+
+/* ========================================
+   MOBILE NAVIGATION ENHANCEMENTS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .sidebar-content .nav-link {
+        padding: 15px 20px;
+        font-size: 0.95rem;
+    }
+    
+    .sidebar-content .nav-link i {
+        font-size: 1.2rem;
+        margin-right: 15px;
+    }
+    
+    .sidebar-content .nav-link span {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .sidebar-content .nav-link {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .sidebar-content .nav-link i {
+        font-size: 1.1rem;
+        margin-right: 12px;
+    }
+    
+    .sidebar-content .nav-link span {
+        font-size: 0.95rem;
+    }
+}
+
+/* ========================================
+   MOBILE USER INFO IN SIDEBAR
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .sidebar-footer {
+        padding: 15px 20px;
+    }
+    
+    .user-info {
+        margin-bottom: 12px;
+    }
+    
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 1.1rem;
+        margin-right: 10px;
+    }
+    
+    .user-name {
+        font-size: 0.85rem;
+    }
+    
+    .user-role {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .sidebar-footer {
+        padding: 12px 15px;
+    }
+    
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+    
+    .user-name {
+        font-size: 0.8rem;
+    }
+    
+    .user-role {
+        font-size: 0.7rem;
+    }
+}
+
+/* ========================================
+   MOBILE SCROLL TOP BUTTON
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .scroll-top {
+        width: 45px;
+        height: 45px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.1rem;
+        border-radius: 50%;
+    }
+}
+
+@media (max-width: 767px) {
+    .scroll-top {
+        width: 40px;
+        height: 40px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 1rem;
+    }
+}
+
+/* ========================================
+   MOBILE UTILITY CLASSES
+   ======================================== */
+
+@media (max-width: 767px) {
+    .mobile-hidden {
+        display: none !important;
+    }
+    
+    .mobile-full-width {
+        width: 100% !important;
+    }
+    
+    .mobile-text-center {
+        text-align: center !important;
+    }
+    
+    .mobile-mb-3 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .mobile-p-2 {
+        padding: 0.5rem !important;
+    }
+    
+    .mobile-fs-6 {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ========================================
+   MOBILE LANDSCAPE ORIENTATION
+   ======================================== */
+
+@media (max-width: 1023px) and (orientation: landscape) {
+    .admin-content {
+        padding: 15px 20px;
+    }
+    
+    .stats-card {
+        padding: 15px;
+    }
+    
+    .admin-card-header {
+        padding: 12px 20px;
+    }
+    
+    .admin-card-body {
+        padding: 15px 20px;
+    }
+}
+
+/* ========================================
+   MOBILE ACCESSIBILITY ENHANCEMENTS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Larger touch targets */
+    .btn, .nav-link, .sidebar-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Better focus indicators */
+    .btn:focus,
+    .nav-link:focus,
+    .form-control:focus {
+        outline: 2px solid var(--accent-color);
+        outline-offset: 2px;
+    }
+    
+    /* Improved contrast for mobile */
+    .text-muted {
+        opacity: 0.8;
+    }
+}
+
+/* ========================================
+   MOBILE PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+@media (max-width: 1023px) {
+    /* Reduce animations on mobile for better performance */
+    .admin-sidebar,
+    .admin-card,
+    .stats-card,
+    .quick-action-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    /* Optimize hover effects for touch devices */
+    .stats-card:hover,
+    .quick-action-card:hover {
+        transform: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* ========================================
+   MOBILE PRINT STYLES
+   ======================================== */
+
+@media print {
+    .admin-sidebar,
+    .admin-header,
+    .sidebar-toggle,
+    .scroll-top,
+    .btn,
+    .action-buttons {
+        display: none !important;
+    }
+    
+    .admin-main {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+    }
+    
+    .admin-content {
+        padding: 0 !important;
+    }
+    
+    .admin-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+    }
+}
+
+/* ========================================
+   END OF MOBILE RESPONSIVE STYLES
+   ======================================== */

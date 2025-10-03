@@ -1,0 +1,16 @@
+{
+    "name": "EventSphere - College Event Management",
+    "short_name": "EventSphere",
+    "description": "Your gateway to college events and activities",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#007bff",
+    "icons": [
+        {
+            "src": "~/assets/img/favicon.ico",
+            "sizes": "any",
+            "type": "image/x-icon"
+        }
+    ]
+}

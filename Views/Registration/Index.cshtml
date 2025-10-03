@@ -1,0 +1,124 @@
+@model List<collage.Models.Registration>
+@{
+    ViewData["Title"] = "My Registrations";
+}
+
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-list text-primary me-3"></i>My Registrations
+            </h1>
+            <p class="lead text-muted">Manage your event registrations and participation</p>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var registration in Model)
+            {
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title mb-0">@(registration.Event?.Title ?? "Event Not Found")</h5>
+                                <span class="badge @(registration.Status == "confirmed" ? "bg-success" : 
+                                                      registration.Status == "cancelled" ? "bg-danger" : "bg-warning")">
+                                    @registration.Status.ToUpper()
+                                </span>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        @(registration.Event?.Date.ToString("MMM dd, yyyy") ?? "N/A")
+                                    </small>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        @(registration.Event?.Time.ToString(@"hh\:mm") ?? "N/A")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    @(registration.Event?.Venue ?? "N/A")
+                                </small>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-user me-1"></i>
+                                    Organizer: @(registration.Event?.Organizer?.FullName ?? "N/A")
+                                </small>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-plus me-1"></i>
+                                    Registered: @registration.RegisteredOn.ToString("MMM dd, yyyy 'at' hh:mm")
+                                </small>
+                            </div>
+
+                            @if (registration.CertificateRequested)
+                            {
+                                <div class="alert alert-info py-2 mb-3">
+                                    <i class="fas fa-certificate me-2"></i>
+                                    Certificate requested
+                                    @if (registration.CertificateFeePaid)
+                                    {
+                                        <span class="badge bg-success ms-2">Paid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning ms-2">Pending Payment</span>
+                                    }
+                                </div>
+                            }
+
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Events" asp-action="Details" asp-route-id="@registration.EventId" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye me-1"></i>View Event
+                                </a>
+                                
+                                @if (registration.Status == "confirmed" && registration.Event?.Date > DateTime.Now)
+                                {
+                                    <a asp-action="Cancel" asp-route-registrationId="@registration.RegistrationId" 
+                                       class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-times me-1"></i>Cancel
+                                    </a>
+                                }
+                                
+                                @if (registration.Event?.Date < DateTime.Now && registration.Status == "confirmed")
+                                {
+                                    <a asp-controller="Feedback" asp-action="Create" asp-route-eventId="@registration.EventId" 
+                                       class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-comment me-1"></i>Feedback
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-calendar-times text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No registrations found</h3>
+            <p class="text-muted">You haven't registered for any events yet.</p>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-primary mt-3">
+                <i class="fas fa-calendar me-2"></i>Browse Events
+            </a>
+        </div>
+    }
+</div>

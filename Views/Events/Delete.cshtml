@@ -1,0 +1,89 @@
+@model collage.Models.Event
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="page-title">Delete Event</h1>
+                <p class="page-description">Permanently remove this event from EventSphere</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Delete Event
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Warning!</strong> Are you sure you want to delete this event? This action cannot be undone.
+                    </div>
+
+                    <h5 class="fw-bold mb-3">Event Details</h5>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>Title:</strong> @Model.Title
+                            </div>
+                            <div class="mb-2">
+                                <strong>Category:</strong> 
+                                <span class="badge bg-primary">@Model.Category</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Date:</strong> @Model.Date.ToString("dddd, MMMM dd, yyyy")
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>Time:</strong> @Model.Time.ToString(@"hh\:mm")
+                            </div>
+                            <div class="mb-2">
+                                <strong>Venue:</strong> @Model.Venue
+                            </div>
+                            <div class="mb-2">
+                                <strong>Organizer:</strong> @Model.Organizer.FullName
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <strong>Description:</strong>
+                        <div class="text-muted mt-2" style="white-space: pre-line;">@Model.Description</div>
+                    </div>
+
+                    @if (Model.Registrations.Any())
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <strong>Note:</strong> This event has @Model.Registrations.Count registration(s). 
+                            Deleting this event will also remove all associated registrations and feedback.
+                        </div>
+                    }
+
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" asp-for="EventId" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you absolutely sure you want to delete this event? This action cannot be undone.')">
+                                <i class="bi bi-trash me-2"></i>Delete Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

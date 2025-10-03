@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Simple QR Scanner";
+}
+
+<div class="simple-scanner-container">
+    <div class="scanner-header">
+        <h1>Simple QR Code Scanner</h1>
+        <p>Scan QR codes for attendance marking</p>
+        <div class="scanner-links">
+            <a href="/QRCode/Scan" class="scanner-link">Try Original Scanner</a>
+        </div>
+    </div>
+
+    <div class="scanner-content">
+        <div class="camera-section">
+            <div class="video-container">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <canvas id="qrCanvas" style="display: none;"></canvas>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                    <div class="placeholder-content">
+                        <i class="fas fa-camera"></i>
+                        <p>Initializing camera...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scanner-controls">
+                <button id="startScanBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Start Scanning
+                </button>
+                <button id="stopScanBtn" class="btn btn-secondary" disabled>
+                    <i class="fas fa-stop"></i> Stop Scanning
+                </button>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <div id="statusMessage" class="status-message">
+                <p>Click "Start Scanning" to begin</p>
+            </div>
+
+            <div id="resultDisplay" class="result-display" style="display: none;">
+                <div class="result-header">
+                    <h3>Scan Result</h3>
+                </div>
+                <div id="resultContent" class="result-content">
+                    <!-- Result content will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="~/js/simple-qr-scanner.js"></script>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/simple-qr-scanner.css" />
+}

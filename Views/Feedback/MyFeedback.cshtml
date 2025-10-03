@@ -1,0 +1,153 @@
+@model List<collage.Models.Feedback>
+@{
+    ViewData["Title"] = "My Feedback";
+}
+
+<div class="container">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-comments text-primary me-3"></i>My Feedback
+            </h1>
+            <p class="lead text-muted">View and manage your event feedback submissions</p>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var feedback in Model)
+            {
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title mb-0">@feedback.Event.Title</h5>
+                                <div class="text-warning">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="fas fa-star @(i <= feedback.Rating ? "" : "text-muted")"></i>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        @feedback.Event.Date.ToString("MMM dd, yyyy")
+                                    </small>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>
+                                        @feedback.Event.Time.ToString(@"hh\:mm")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    @feedback.Event.Venue
+                                </small>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(feedback.Comments))
+                            {
+                                <div class="mb-3">
+                                    <strong>Comments:</strong>
+                                    <p class="text-muted mt-1">@feedback.Comments</p>
+                                </div>
+                            }
+
+                            <!-- Detailed Ratings -->
+                            <div class="row mb-3">
+                                @if (feedback.VenueRating.HasValue)
+                                {
+                                    <div class="col-6">
+                                        <small class="text-muted">
+                                            <strong>Venue:</strong>
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fas fa-star @(i <= feedback.VenueRating ? "text-warning" : "text-muted")" style="font-size: 0.8rem;"></i>
+                                            }
+                                        </small>
+                                    </div>
+                                }
+                                @if (feedback.CoordinationRating.HasValue)
+                                {
+                                    <div class="col-6">
+                                        <small class="text-muted">
+                                            <strong>Coordination:</strong>
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fas fa-star @(i <= feedback.CoordinationRating ? "text-warning" : "text-muted")" style="font-size: 0.8rem;"></i>
+                                            }
+                                        </small>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="row mb-3">
+                                @if (feedback.TechnicalRating.HasValue)
+                                {
+                                    <div class="col-6">
+                                        <small class="text-muted">
+                                            <strong>Technical:</strong>
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fas fa-star @(i <= feedback.TechnicalRating ? "text-warning" : "text-muted")" style="font-size: 0.8rem;"></i>
+                                            }
+                                        </small>
+                                    </div>
+                                }
+                                @if (feedback.HospitalityRating.HasValue)
+                                {
+                                    <div class="col-6">
+                                        <small class="text-muted">
+                                            <strong>Hospitality:</strong>
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fas fa-star @(i <= feedback.HospitalityRating ? "text-warning" : "text-muted")" style="font-size: 0.8rem;"></i>
+                                            }
+                                        </small>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Submitted: @feedback.SubmittedOn.ToString("MMM dd, yyyy 'at' hh:mm")
+                                </small>
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="Events" asp-action="Details" asp-route-id="@feedback.EventId" 
+                                       class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye me-1"></i>View Event
+                                    </a>
+                                    <a asp-controller="Feedback" asp-action="Edit" asp-route-eventId="@feedback.EventId" 
+                                       class="btn btn-outline-warning btn-sm">
+                                        <i class="fas fa-edit me-1"></i>Edit
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-comment-slash text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No feedback submitted</h3>
+            <p class="text-muted">You haven't provided feedback for any events yet.</p>
+            <a asp-controller="Registration" asp-action="MyEvents" class="btn btn-primary mt-3">
+                <i class="fas fa-calendar me-2"></i>View My Events
+            </a>
+        </div>
+    }
+</div>

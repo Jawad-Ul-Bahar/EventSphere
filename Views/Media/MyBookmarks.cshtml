@@ -1,0 +1,220 @@
+@model IEnumerable<collage.Models.Photo>
+
+@{
+    ViewData["Title"] = "My Bookmarks";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+
+                </div>
+                <h4 class="page-title">My Bookmarks</h4>
+                <p class="text-muted">Photos you have bookmarked</p>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-bookmark text-muted" style="font-size: 4rem;"></i>
+                        <h5 class="mt-3 text-muted">No Bookmarks Yet</h5>
+                        <p class="text-muted">You haven't bookmarked any photos yet. Browse the gallery and bookmark photos you like!</p>
+                        <a href="/Media/Gallery" class="btn btn-primary">
+                            <i class="bi bi-images me-2"></i>Browse Gallery
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var photo in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100" id="photo-card-@photo.PhotoId">
+                        <div class="position-relative">
+                            <img src="@photo.ImagePath" class="card-img-top" alt="@photo.Title" style="height: 250px; object-fit: cover;" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="openPhotoModal(@photo.PhotoId, '@photo.ImagePath', '@photo.Title', '@photo.Description', '@photo.Event.Title', '@photo.UploadedAt.ToString("MMM dd, yyyy")', '@photo.Uploader.FullName')">
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <button type="button" class="btn btn-sm btn-light shadow-sm bookmark-btn" onclick="toggleBookmark(@photo.PhotoId)" id="bookmark-btn-@photo.PhotoId">
+                                    <i class="bi bi-bookmark-fill text-warning"></i>
+                                </button>
+                            </div>
+                            <div class="position-absolute bottom-0 start-0 m-2">
+                                <span class="badge bg-primary">
+                                    <i class="bi bi-eye me-1"></i>@photo.ViewCount
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">@photo.Title</h6>
+                            <p class="card-text text-muted small">
+                                <i class="bi bi-tag me-1"></i>@photo.Event.Category
+                                <br>
+                                <i class="bi bi-person me-1"></i>@photo.Uploader.FullName
+                                <br>
+                                <i class="bi bi-calendar me-1"></i>@photo.UploadedAt.ToString("MMM dd, yyyy")
+                                <br>
+                                <i class="bi bi-bookmark me-1"></i>@photo.BookmarkCount bookmark@(photo.BookmarkCount != 1 ? "s" : "")
+                            </p>
+                            @if (!string.IsNullOrEmpty(photo.Description))
+                            {
+                                <p class="card-text small">@photo.Description</p>
+                            }
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a asp-controller="Events" asp-action="Details" asp-route-id="@photo.EventId" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye me-1"></i>View Event
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-warning" onclick="toggleBookmark(@photo.PhotoId)">
+                                    <i class="bi bi-bookmark-fill me-1"></i>Remove Bookmark
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- Photo Modal -->
+<div class="modal fade" id="photoModal" tabindex="-1" aria-labelledby="photoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="photoModalLabel">Photo Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="photoContent">
+                    <!-- Photo content will be loaded here -->
+                </div>
+                <div id="photoInfo" class="mt-3">
+                    <!-- Photo info will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-warning" id="modalBookmarkBtn" onclick="toggleBookmarkFromModal()">
+                    <i class="bi bi-bookmark-fill me-2"></i>Remove Bookmark
+                </button>
+                <a id="downloadLink" href="#" class="btn btn-primary" download>
+                    <i class="bi bi-download me-2"></i>Download
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentModalPhotoId = null;
+
+        function openPhotoModal(photoId, imagePath, title, description, eventTitle, uploadDate, uploaderName) {
+            currentModalPhotoId = photoId;
+            
+            const photoContent = document.getElementById('photoContent');
+            const photoInfo = document.getElementById('photoInfo');
+            const downloadLink = document.getElementById('downloadLink');
+            const modalBookmarkBtn = document.getElementById('modalBookmarkBtn');
+            
+            // Set photo content
+            photoContent.innerHTML = `<img src="${imagePath}" class="img-fluid" style="max-height: 500px;" alt="${title}">`;
+            
+            // Set photo info
+            photoInfo.innerHTML = `
+                <h5>${title}</h5>
+                <p class="text-muted">${description || 'No description'}</p>
+                <div class="row text-center">
+                    <div class="col-4">
+                        <small class="text-muted d-block">Event</small>
+                        <strong>${eventTitle}</strong>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted d-block">Uploader</small>
+                        <strong>${uploaderName}</strong>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted d-block">Date</small>
+                        <strong>${uploadDate}</strong>
+                    </div>
+                </div>
+            `;
+            
+            // Set download link
+            downloadLink.href = imagePath;
+            
+            // Update bookmark button state (all photos here are bookmarked)
+            modalBookmarkBtn.innerHTML = '<i class="bi bi-bookmark-fill me-2"></i>Remove Bookmark';
+            modalBookmarkBtn.className = 'btn btn-warning';
+        }
+
+        function toggleBookmark(photoId) {
+            const formData = new FormData();
+            formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+            fetch(`/Media/BookmarkPhoto/${photoId}`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Remove the photo card from the view
+                    document.getElementById(`photo-card-${photoId}`).remove();
+                    
+                    showAlert('success', data.message);
+                    
+                    // Check if no more bookmarks
+                    setTimeout(() => {
+                        if (document.querySelectorAll('.card').length === 0) {
+                            location.reload();
+                        }
+                    }, 1000);
+                } else {
+                    showAlert('danger', data.message);
+                }
+            })
+            .catch(error => {
+                showAlert('danger', 'An error occurred while updating bookmark.');
+            });
+        }
+
+        function toggleBookmarkFromModal() {
+            if (currentModalPhotoId) {
+                toggleBookmark(currentModalPhotoId);
+            }
+        }
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+    </script>
+}

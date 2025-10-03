@@ -1,0 +1,250 @@
+@{
+    ViewData["Title"] = "Frequently Asked Questions";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+<div class="container">
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- General Questions -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-question-circle me-2"></i>General Questions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="generalAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="general1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral1">
+                                    What is EventSphere?
+                                </button>
+                            </h2>
+                            <div id="collapseGeneral1" class="accordion-collapse collapse show" data-bs-parent="#generalAccordion">
+                                <div class="accordion-body">
+                                    EventSphere is a comprehensive college event management system that allows students to discover, register for, and participate in various college events. It provides a centralized platform for event information, registration, attendance tracking, and feedback collection.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="general2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral2">
+                                    How do I create an account?
+                                </button>
+                            </h2>
+                            <div id="collapseGeneral2" class="accordion-collapse collapse" data-bs-parent="#generalAccordion">
+                                <div class="accordion-body">
+                                    To create an account, click on the "Register" button in the top navigation. Fill in your details including name, email, department, and enrollment number. Once registered, you can log in and start participating in events.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="general3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral3">
+                                    Is EventSphere free to use?
+                                </button>
+                            </h2>
+                            <div id="collapseGeneral3" class="accordion-collapse collapse" data-bs-parent="#generalAccordion">
+                                <div class="accordion-body">
+                                    Yes, EventSphere is completely free for students to use. There are no charges for event registration or basic features. However, some events may have certificate fees if you wish to receive a digital certificate.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Registration -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar-check me-2"></i>Event Registration
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="registrationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="reg1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReg1">
+                                    How do I register for an event?
+                                </button>
+                            </h2>
+                            <div id="collapseReg1" class="accordion-collapse collapse show" data-bs-parent="#registrationAccordion">
+                                <div class="accordion-body">
+                                    To register for an event, browse the events page, click on an event you're interested in, and then click the "Register for Event" button. Make sure you're logged in to your account first.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="reg2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReg2">
+                                    Can I cancel my registration?
+                                </button>
+                            </h2>
+                            <div id="collapseReg2" class="accordion-collapse collapse" data-bs-parent="#registrationAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can cancel your registration before the event date. Go to your dashboard, find the event in your registrations, and click the "Cancel Registration" button. Note that some events may have specific cancellation policies.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="reg3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReg3">
+                                    What happens if an event is full?
+                                </button>
+                            </h2>
+                            <div id="collapseReg3" class="accordion-collapse collapse" data-bs-parent="#registrationAccordion">
+                                <div class="accordion-body">
+                                    If an event is full, you can join the waitlist if it's enabled. You'll be automatically moved to the confirmed list if someone cancels their registration. You'll receive a notification when this happens.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Code Scanner -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-qr-code me-2"></i>QR Code Scanner
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="qrAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="qr1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQr1">
+                                    How does the QR code scanner work?
+                                </button>
+                            </h2>
+                            <div id="collapseQr1" class="accordion-collapse collapse show" data-bs-parent="#qrAccordion">
+                                <div class="accordion-body">
+                                    The QR code scanner allows event organizers to mark attendance by scanning QR codes generated for each registration. Students can generate their QR code from their dashboard, and organizers can scan it to mark attendance.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="qr2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQr2">
+                                    What if the QR scanner doesn't work on my device?
+                                </button>
+                            </h2>
+                            <div id="collapseQr2" class="accordion-collapse collapse" data-bs-parent="#qrAccordion">
+                                <div class="accordion-body">
+                                    The QR scanner supports multiple browsers and has fallback options. If the camera doesn't work, you can manually enter the QR code data. Make sure you have camera permissions enabled and are using a supported browser.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates -->
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-award me-2"></i>Certificates
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="certificateAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="cert1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCert1">
+                                    How do I get a certificate for an event?
+                                </button>
+                            </h2>
+                            <div id="collapseCert1" class="accordion-collapse collapse show" data-bs-parent="#certificateAccordion">
+                                <div class="accordion-body">
+                                    To receive a certificate, you must attend the event (marked via QR code scanning). After the event, if certificates are available, you can request one from your dashboard. Some events may require a small fee for certificate generation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="cert2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCert2">
+                                    Are certificates digital or physical?
+                                </button>
+                            </h2>
+                            <div id="collapseCert2" class="accordion-collapse collapse" data-bs-parent="#certificateAccordion">
+                                <div class="accordion-body">
+                                    EventSphere provides digital certificates that you can download as PDF files. These certificates are verified and can be shared digitally or printed if needed.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Support -->
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-tools me-2"></i>Technical Support
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="techAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tech1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTech1">
+                                    What browsers are supported?
+                                </button>
+                            </h2>
+                            <div id="collapseTech1" class="accordion-collapse collapse show" data-bs-parent="#techAccordion">
+                                <div class="accordion-body">
+                                    EventSphere works on all modern browsers including Chrome, Firefox, Safari, and Edge. For the best experience, we recommend using the latest version of your preferred browser.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tech2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTech2">
+                                    I'm having trouble logging in. What should I do?
+                                </button>
+                            </h2>
+                            <div id="collapseTech2" class="accordion-collapse collapse" data-bs-parent="#techAccordion">
+                                <div class="accordion-body">
+                                    If you're having trouble logging in, make sure you're using the correct email and password. If you've forgotten your password, contact the system administrator. Also, ensure that JavaScript is enabled in your browser.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tech3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTech3">
+                                    How do I contact support?
+                                </button>
+                            </h2>
+                            <div id="collapseTech3" class="accordion-collapse collapse" data-bs-parent="#techAccordion">
+                                <div class="accordion-body">
+                                    You can contact support through the Contact Us page or by emailing the system administrator. Include details about your issue and any error messages you're seeing.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Support Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Still have questions?</h4>
+                    <p class="card-text">If you couldn't find the answer you were looking for, feel free to contact our support team.</p>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-primary me-3">
+                        <i class="bi bi-envelope me-2"></i>Contact Support
+                    </a>
+                    <a asp-controller="Home" asp-action="Sitemap" class="btn btn-outline-primary">
+                        <i class="bi bi-diagram-3 me-2"></i>Site Map
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

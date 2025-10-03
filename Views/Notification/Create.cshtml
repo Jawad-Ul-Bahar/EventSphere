@@ -1,0 +1,197 @@
+@model collage.Controllers.CreateNotificationViewModel
+@{
+    ViewData["Title"] = "Send Notification";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-paper-plane me-2"></i>Send Notification
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Notification Title *</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter notification title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label">Message *</label>
+                            <textarea asp-for="Message" class="form-control" rows="4" placeholder="Enter notification message"></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Type" class="form-label">Notification Type *</label>
+                                <select asp-for="Type" class="form-select">
+                                    <option value="info">Info</option>
+                                    <option value="success">Success</option>
+                                    <option value="warning">Warning</option>
+                                    <option value="error">Error</option>
+                                    <option value="event">Event</option>
+                                    <option value="system">System</option>
+                                </select>
+                                <span asp-validation-for="Type" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Priority" class="form-label">Priority *</label>
+                                <select asp-for="Priority" class="form-select">
+                                    <option value="1">Normal</option>
+                                    <option value="2">High</option>
+                                    <option value="3">Urgent</option>
+                                </select>
+                                <span asp-validation-for="Priority" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TargetType" class="form-label">Target Audience *</label>
+                            <select asp-for="TargetType" class="form-select" id="targetType" onchange="toggleTargetFields()">
+                                <option value="all">All Users</option>
+                                <option value="specific_user">Specific User</option>
+                                <option value="role">User Role</option>
+                                <option value="event_participants">Event Participants</option>
+                            </select>
+                            <span asp-validation-for="TargetType" class="text-danger"></span>
+                        </div>
+
+                        <div id="specificUserField" style="display: none;">
+                            <div class="mb-3">
+                                <label asp-for="TargetUserId" class="form-label">Select User</label>
+                                <select asp-for="TargetUserId" class="form-select" id="userSelect">
+                                    <option value="">Select a user...</option>
+                                </select>
+                                <span asp-validation-for="TargetUserId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div id="roleField" style="display: none;">
+                            <div class="mb-3">
+                                <label asp-for="TargetRole" class="form-label">Select Role</label>
+                                <select asp-for="TargetRole" class="form-select">
+                                    <option value="">Select a role...</option>
+                                    <option value="Participant">Participants</option>
+                                    <option value="Organizer">Organizers</option>
+                                    <option value="Admin">Administrators</option>
+                                </select>
+                                <span asp-validation-for="TargetRole" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div id="eventField" style="display: none;">
+                            <div class="mb-3">
+                                <label asp-for="TargetEventId" class="form-label">Select Event</label>
+                                <select asp-for="TargetEventId" class="form-select" id="eventSelect">
+                                    <option value="">Select an event...</option>
+                                </select>
+                                <span asp-validation-for="TargetEventId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ActionUrl" class="form-label">Action URL (Optional)</label>
+                                <input asp-for="ActionUrl" class="form-control" placeholder="https://example.com" />
+                                <span asp-validation-for="ActionUrl" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ActionText" class="form-label">Action Button Text (Optional)</label>
+                                <input asp-for="ActionText" class="form-control" placeholder="View Details" />
+                                <span asp-validation-for="ActionText" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IconClass" class="form-label">Icon Class (Optional)</label>
+                                <input asp-for="IconClass" class="form-control" placeholder="fas fa-bell" value="fas fa-bell" />
+                                <small class="form-text text-muted">Font Awesome icon class</small>
+                                <span asp-validation-for="IconClass" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ExpiresAt" class="form-label">Expires At (Optional)</label>
+                                <input asp-for="ExpiresAt" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="ExpiresAt" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Manage" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Notifications
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Send Notification
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        function toggleTargetFields() {
+            const targetType = document.getElementById('targetType').value;
+            
+            // Hide all fields
+            document.getElementById('specificUserField').style.display = 'none';
+            document.getElementById('roleField').style.display = 'none';
+            document.getElementById('eventField').style.display = 'none';
+            
+            // Show relevant field
+            if (targetType === 'specific_user') {
+                document.getElementById('specificUserField').style.display = 'block';
+                loadUsers();
+            } else if (targetType === 'role') {
+                document.getElementById('roleField').style.display = 'block';
+            } else if (targetType === 'event_participants') {
+                document.getElementById('eventField').style.display = 'block';
+                loadEvents();
+            }
+        }
+
+        function loadUsers() {
+            // Load users via AJAX
+            $.get('@Url.Action("GetUsers", "Admin")')
+                .done(function(data) {
+                    const select = document.getElementById('userSelect');
+                    select.innerHTML = '<option value="">Select a user...</option>';
+                    data.forEach(function(user) {
+                        select.innerHTML += `<option value="${user.id}">${user.fullName} (${user.email})</option>`;
+                    });
+                });
+        }
+
+        function loadEvents() {
+            // Load events via AJAX
+            $.get('@Url.Action("GetEvents", "Admin")')
+                .done(function(data) {
+                    const select = document.getElementById('eventSelect');
+                    select.innerHTML = '<option value="">Select an event...</option>';
+                    data.forEach(function(event) {
+                        select.innerHTML += `<option value="${event.id}">${event.title} - ${event.date}</option>`;
+                    });
+                });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleTargetFields();
+        });
+    </script>
+}

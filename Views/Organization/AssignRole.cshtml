@@ -1,0 +1,156 @@
+@model collage.Controllers.AssignRoleViewModel
+@{
+    ViewData["Title"] = "Assign Role";
+    Layout = "_OrganizationLayout";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3><i class="bi bi-person-gear me-2"></i>Manage User Roles</h3>
+    </div>
+    <div class="admin-card-body">
+                    <!-- User Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5 class="fw-bold">User Information</h5>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p><strong>Name:</strong> @Model.User.FullName</p>
+                                            <p><strong>Email:</strong> @Model.User.Email</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p><strong>Department:</strong> @(Model.User.Department ?? "Not specified")</p>
+                                            <p><strong>Enrollment No:</strong> @(Model.User.EnrollmentNo ?? "Not provided")</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Roles -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5 class="fw-bold">Current Roles</h5>
+                            @if (Model.CurrentRoles.Any())
+                            {
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var role in Model.CurrentRoles)
+                                    {
+                                        <span class="badge @(role == "Admin" ? "bg-danger" : 
+                                                          role == "Organizer" ? "bg-warning" : "bg-success") fs-6">
+                                            @role
+                                        </span>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No roles assigned</p>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Available Roles -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5 class="fw-bold">Available Roles</h5>
+                            @if (Model.AvailableRoles.Any())
+                            {
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var role in Model.AvailableRoles)
+                                    {
+                                        <form asp-action="AssignRole" method="post" class="d-inline">
+                                            <input type="hidden" name="userId" value="@Model.User.Id" />
+                                            <input type="hidden" name="role" value="@role" />
+                                            <button type="submit" class="btn btn-outline-primary">
+                                                <i class="fas fa-plus me-2"></i>Assign @role
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">All roles are already assigned</p>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Remove Roles -->
+                    @if (Model.CurrentRoles.Any())
+                    {
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="fw-bold">Remove Roles</h5>
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var role in Model.CurrentRoles)
+                                    {
+                                        <form asp-action="RemoveRole" method="post" class="d-inline">
+                                            <input type="hidden" name="userId" value="@Model.User.Id" />
+                                            <input type="hidden" name="role" value="@role" />
+                                            <button type="submit" class="btn btn-outline-danger" 
+                                                    onclick="return confirm('Are you sure you want to remove the @role role from this user?')">
+                                                <i class="fas fa-minus me-2"></i>Remove @role
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Role Descriptions -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="fw-bold">Role Descriptions</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-danger">
+                                                <i class="fas fa-crown me-2"></i>Admin
+                                            </h6>
+                                            <p class="card-text small">Full system access, user management, event approval, and system configuration.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-warning">
+                                                <i class="fas fa-calendar-plus me-2"></i>Organizer
+                                            </h6>
+                                            <p class="card-text small">Create and manage events, view registrations, and manage event-related content.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-success">
+                                                <i class="fas fa-user me-2"></i>Participant
+                                            </h6>
+                                            <p class="card-text small">Register for events, provide feedback, and access personal event history.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Users" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Users
+                        </a>
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

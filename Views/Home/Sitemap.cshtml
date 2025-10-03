@@ -1,0 +1,672 @@
+@{
+    ViewData["Title"] = "Sitemap";
+}
+
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="text-center">
+                <h1 class="display-4 mb-3">Site Map</h1>
+                <p class="lead">Navigate through all features and pages of our Event Management System</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Pages -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-globe me-2"></i>Public Pages
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Main Navigation</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Home
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Events" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>All Events
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="About" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>About Us
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Contact" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Contact Us
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="FAQ" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>FAQ
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Privacy Policy
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Sitemap" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Sitemap
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Account Management</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Account" asp-action="Login" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Login
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Account" asp-action="Register" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Register
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Media & Gallery</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Media" asp-action="Gallery" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Photo Gallery
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Calendar Integration</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Calendar" asp-action="Export" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Export Calendar
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Calendar" asp-action="AddToGoogle" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Add to Google Calendar
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Calendar" asp-action="AddToOutlook" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-primary me-2"></i>Add to Outlook
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Participant Features -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user me-2"></i>Participant Features
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Dashboard & Profile</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Dashboard" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>User Dashboard
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Account" asp-action="Profile" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Profile
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Dashboard" asp-action="Announcements" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>Announcements
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Dashboard" asp-action="Notifications" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>Notifications
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Event Management</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Registration" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Registrations
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Registration" asp-action="MyEvents" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Events
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="QRCode" asp-action="MyAttendance" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Attendance
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Feedback & Reviews</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Feedback" asp-action="MyFeedback" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Feedback
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Feedback" asp-action="Create" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>Submit Feedback
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Media & Certificates</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Dashboard" asp-action="SavedMedia" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>Saved Media
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Media" asp-action="MyBookmarks" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Bookmarks
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Dashboard" asp-action="Certificates" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-success me-2"></i>My Certificates
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Organizer Features -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar me-2"></i>Organizer Features
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Organization Dashboard</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Organization Dashboard
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Users" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Manage Participants
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Analytics" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Analytics
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Event Management</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Events" asp-action="Create" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Create Event
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Events" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>My Events
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="CreateEvent" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Create New Event
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Attendance & QR Codes</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="QRCode" asp-action="Scan" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>QR Code Scanner
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="QRCode" asp-action="CameraScan" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Camera Scanner
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="QRCode" asp-action="SimpleScan" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Simple Scanner
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="ScanAttendance" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Scan Attendance
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Media & Content</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Media" asp-action="Upload" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Upload Photos
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="UploadPhoto" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Upload Event Photos
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Gallery" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Event Gallery
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Feedback Management</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Feedback" asp-action="MyEventsFeedback" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Event Feedback
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Feedback" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Manage Feedback
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Certificates</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Certificates" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Manage Certificates
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="UploadCertificate" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Upload Certificate
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Announcements</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Announcements" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>My Announcements
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="CreateAnnouncement" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Create Announcement
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="fw-bold">Reports</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="Reports" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>View Reports
+                                    </a>
+                                    </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Organization" asp-action="ExportReports" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-info me-2"></i>Export Reports
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Features -->
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cog me-2"></i>Administration
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Dashboard & Overview</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Index" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Admin Dashboard
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">User Management</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Users" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Manage Users
+                                        </a>
+                                    </li>
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="AssignRole" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Assign Roles
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Event Management</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Events" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>All Events
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Media Management</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Media" asp-action="ApprovePhotos" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Approve Photos
+                                        </a>
+                                    </li>
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Gallery" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Media Gallery
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Feedback Management</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="FeedbackManagement" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Feedback Management
+                                        </a>
+                                    </li>
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="FeedbackAnalytics" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Feedback Analytics
+                                        </a>
+                                    </li>
+                                    <li class="mb-1">
+                                        <a asp-controller="Feedback" asp-action="Moderate" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Moderate Feedback
+                                        </a>
+                                    </li>
+                                    <li class="mb-1">
+                                        <a asp-controller="Feedback" asp-action="Reports" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Feedback Reports
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Announcements</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Announcements" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Manage Announcements
+                                        </a>
+                                    </li>
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="CreateAnnouncement" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Create Announcement
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Certificates</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Certificates" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>Manage Certificates
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3">
+                                <h6 class="fw-bold">Reports & Analytics</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-1">
+                                        <a asp-controller="Admin" asp-action="Reports" class="text-decoration-none">
+                                            <i class="fas fa-chevron-right text-warning me-2"></i>View Reports
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Notification Management -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bell me-2"></i>Notification Management
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">User Notifications</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Notification" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-secondary me-2"></i>My Notifications
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="NotificationPreferences" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-secondary me-2"></i>Notification Preferences
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Admin/Organizer Notifications</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Notification" asp-action="Manage" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-secondary me-2"></i>Manage Notifications
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Notification" asp-action="Create" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-secondary me-2"></i>Create Notification
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">SMTP & Email</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Smtp" asp-action="Index" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-secondary me-2"></i>SMTP Dashboard
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Categories -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tags me-2"></i>Event Categories
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-2 col-sm-4 col-6 mb-2">
+                            <a asp-controller="Events" asp-action="Index" asp-route-category="Technical" class="btn btn-outline-dark btn-sm w-100">
+                                Technical
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-2">
+                            <a asp-controller="Events" asp-action="Index" asp-route-category="Cultural" class="btn btn-outline-dark btn-sm w-100">
+                                Cultural
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-2">
+                            <a asp-controller="Events" asp-action="Index" asp-route-category="Sports" class="btn btn-outline-dark btn-sm w-100">
+                                Sports
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-2">
+                            <a asp-controller="Events" asp-action="Index" asp-route-category="Workshop" class="btn btn-outline-dark btn-sm w-100">
+                                Workshop
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-2">
+                            <a asp-controller="Events" asp-action="Index" asp-route-category="Seminar" class="btn btn-outline-dark btn-sm w-100">
+                                Seminar
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-sm-4 col-6 mb-2">
+                            <a asp-controller="Events" asp-action="Index" asp-route-category="Competition" class="btn btn-outline-dark btn-sm w-100">
+                                Competition
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-light text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-question-circle me-2"></i>Help & Support
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Getting Started</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="FAQ" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-dark me-2"></i>Frequently Asked Questions
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="About" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-dark me-2"></i>About Our Platform
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Account" asp-action="Register" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-dark me-2"></i>Create Your Account
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Support & Contact</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Contact" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-dark me-2"></i>Contact Support
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-dark me-2"></i>Privacy Policy
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <a asp-controller="Home" asp-action="Sitemap" class="text-decoration-none">
+                                        <i class="fas fa-chevron-right text-dark me-2"></i>Site Map
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

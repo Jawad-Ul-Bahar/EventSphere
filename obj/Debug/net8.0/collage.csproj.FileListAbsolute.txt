@@ -1,0 +1,732 @@
+D:\collagea-final1\collage\bin\Debug\net8.0\appsettings.Development.json
+D:\collagea-final1\collage\bin\Debug\net8.0\appsettings.json
+D:\collagea-final1\collage\bin\Debug\net8.0\package-lock.json
+D:\collagea-final1\collage\bin\Debug\net8.0\package.json
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.staticwebassets.runtime.json
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.staticwebassets.endpoints.json
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.exe
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.deps.json
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.runtimeconfig.json
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\collage.pdb
+D:\collagea-final1\collage\bin\Debug\net8.0\Azure.Core.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Azure.Identity.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Humanizer.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Mono.TextTemplating.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\Newtonsoft.Json.Bson.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\QRCoder.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.CodeDom.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Composition.Convention.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Composition.Hosting.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Composition.Runtime.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Composition.TypedParts.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Drawing.Common.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Private.Windows.Core.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Memory.Data.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Runtime.Caching.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Security.Permissions.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\System.Windows.Extensions.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zxing.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ZXing.Windows.Compatibility.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\collagea-final1\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.csproj.AssemblyReference.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.GeneratedMSBuildEditorConfig.editorconfig
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.AssemblyInfoInputs.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.AssemblyInfo.cs
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.csproj.CoreCompileInputs.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.MvcApplicationPartsAssemblyInfo.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cs
+D:\collagea-final1\collage\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\collagea-final1\collage\obj\Debug\net8.0\scopedcss\bundle\collage.styles.css
+D:\collagea-final1\collage\obj\Debug\net8.0\scopedcss\projectbundle\collage.bundle.scp.css
+D:\collagea-final1\collage\obj\Debug\net8.0\staticwebassets.build.json
+D:\collagea-final1\collage\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\staticwebassets.development.json
+D:\collagea-final1\collage\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\collagea-final1\collage\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.csproj.Up2Date
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.dll
+D:\collagea-final1\collage\obj\Debug\net8.0\refint\collage.dll
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.pdb
+D:\collagea-final1\collage\obj\Debug\net8.0\collage.genruntimeconfig.cache
+D:\collagea-final1\collage\obj\Debug\net8.0\ref\collage.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\appsettings.Development.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\appsettings.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\package-lock.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\package.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.staticwebassets.runtime.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.staticwebassets.endpoints.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.exe
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.deps.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.runtimeconfig.json
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\collage.pdb
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Azure.Core.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Azure.Identity.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Humanizer.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Mono.TextTemplating.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\Newtonsoft.Json.Bson.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\QRCoder.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.CodeDom.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Composition.Convention.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Composition.Hosting.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Composition.Runtime.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Composition.TypedParts.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Drawing.Common.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Private.Windows.Core.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Memory.Data.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Runtime.Caching.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Security.Permissions.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\System.Windows.Extensions.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zxing.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ZXing.Windows.Compatibility.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\Website Management\Laiba\collage-events\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.csproj.AssemblyReference.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.GeneratedMSBuildEditorConfig.editorconfig
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.AssemblyInfoInputs.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.AssemblyInfo.cs
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.csproj.CoreCompileInputs.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.MvcApplicationPartsAssemblyInfo.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cs
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\rjimswa.dswa.cache.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\scopedcss\bundle\collage.styles.css
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\scopedcss\projectbundle\collage.bundle.scp.css
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\staticwebassets.build.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\staticwebassets.development.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.csproj.Up2Date
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.dll
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\refint\collage.dll
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.pdb
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\collage.genruntimeconfig.cache
+D:\Website Management\Laiba\collage-events\collage\obj\Debug\net8.0\ref\collage.dll
+D:\collage\bin\Debug\net8.0\appsettings.Development.json
+D:\collage\bin\Debug\net8.0\appsettings.json
+D:\collage\bin\Debug\net8.0\package-lock.json
+D:\collage\bin\Debug\net8.0\package.json
+D:\collage\bin\Debug\net8.0\collage.staticwebassets.runtime.json
+D:\collage\bin\Debug\net8.0\collage.staticwebassets.endpoints.json
+D:\collage\bin\Debug\net8.0\collage.exe
+D:\collage\bin\Debug\net8.0\collage.deps.json
+D:\collage\bin\Debug\net8.0\collage.runtimeconfig.json
+D:\collage\bin\Debug\net8.0\collage.dll
+D:\collage\bin\Debug\net8.0\collage.pdb
+D:\collage\bin\Debug\net8.0\Azure.Core.dll
+D:\collage\bin\Debug\net8.0\Azure.Identity.dll
+D:\collage\bin\Debug\net8.0\Humanizer.dll
+D:\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+D:\collage\bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\collage\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\collage\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+D:\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\collage\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+D:\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\collage\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\collage\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+D:\collage\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\collage\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\collage\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\collage\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+D:\collage\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\collage\bin\Debug\net8.0\Mono.TextTemplating.dll
+D:\collage\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\collage\bin\Debug\net8.0\Newtonsoft.Json.Bson.dll
+D:\collage\bin\Debug\net8.0\QRCoder.dll
+D:\collage\bin\Debug\net8.0\System.CodeDom.dll
+D:\collage\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+D:\collage\bin\Debug\net8.0\System.Composition.Convention.dll
+D:\collage\bin\Debug\net8.0\System.Composition.Hosting.dll
+D:\collage\bin\Debug\net8.0\System.Composition.Runtime.dll
+D:\collage\bin\Debug\net8.0\System.Composition.TypedParts.dll
+D:\collage\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+D:\collage\bin\Debug\net8.0\System.Drawing.Common.dll
+D:\collage\bin\Debug\net8.0\System.Private.Windows.Core.dll
+D:\collage\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\collage\bin\Debug\net8.0\System.Memory.Data.dll
+D:\collage\bin\Debug\net8.0\System.Runtime.Caching.dll
+D:\collage\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\collage\bin\Debug\net8.0\System.Security.Permissions.dll
+D:\collage\bin\Debug\net8.0\System.Windows.Extensions.dll
+D:\collage\bin\Debug\net8.0\zxing.dll
+D:\collage\bin\Debug\net8.0\ZXing.Windows.Compatibility.dll
+D:\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage\bin\Debug\net8.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\collage\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\collage\obj\Debug\net8.0\collage.csproj.AssemblyReference.cache
+D:\collage\obj\Debug\net8.0\collage.GeneratedMSBuildEditorConfig.editorconfig
+D:\collage\obj\Debug\net8.0\collage.AssemblyInfoInputs.cache
+D:\collage\obj\Debug\net8.0\collage.AssemblyInfo.cs
+D:\collage\obj\Debug\net8.0\collage.csproj.CoreCompileInputs.cache
+D:\collage\obj\Debug\net8.0\collage.MvcApplicationPartsAssemblyInfo.cache
+D:\collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cache
+D:\collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cs
+D:\collage\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\collage\obj\Debug\net8.0\scopedcss\bundle\collage.styles.css
+D:\collage\obj\Debug\net8.0\scopedcss\projectbundle\collage.bundle.scp.css
+D:\collage\obj\Debug\net8.0\staticwebassets.build.json
+D:\collage\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\collage\obj\Debug\net8.0\staticwebassets.development.json
+D:\collage\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\collage\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\collage\obj\Debug\net8.0\collage.csproj.Up2Date
+D:\collage\obj\Debug\net8.0\collage.dll
+D:\collage\obj\Debug\net8.0\refint\collage.dll
+D:\collage\obj\Debug\net8.0\collage.pdb
+D:\collage\obj\Debug\net8.0\collage.genruntimeconfig.cache
+D:\collage\obj\Debug\net8.0\ref\collage.dll
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.csproj.AssemblyReference.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.GeneratedMSBuildEditorConfig.editorconfig
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.AssemblyInfoInputs.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.AssemblyInfo.cs
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.csproj.CoreCompileInputs.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.MvcApplicationPartsAssemblyInfo.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cs
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.dll
+D:\collage-events\update-collage\obj\Debug\net8.0\refint\collage.dll
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.pdb
+D:\collage-events\update-collage\bin\Debug\net8.0\appsettings.Development.json
+D:\collage-events\update-collage\bin\Debug\net8.0\appsettings.json
+D:\collage-events\update-collage\bin\Debug\net8.0\package-lock.json
+D:\collage-events\update-collage\bin\Debug\net8.0\package.json
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.staticwebassets.runtime.json
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.staticwebassets.endpoints.json
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.exe
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.deps.json
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.runtimeconfig.json
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\collage.pdb
+D:\collage-events\update-collage\bin\Debug\net8.0\Azure.Core.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Azure.Identity.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Humanizer.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Mono.TextTemplating.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Newtonsoft.Json.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\Newtonsoft.Json.Bson.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\QRCoder.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.CodeDom.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Composition.Convention.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Composition.Hosting.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Composition.Runtime.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Composition.TypedParts.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Drawing.Common.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Private.Windows.Core.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Memory.Data.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Runtime.Caching.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Security.Permissions.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\System.Windows.Extensions.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zxing.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ZXing.Windows.Compatibility.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\collage-events\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\collage-events\update-collage\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\collage-events\update-collage\obj\Debug\net8.0\scopedcss\bundle\collage.styles.css
+D:\collage-events\update-collage\obj\Debug\net8.0\scopedcss\projectbundle\collage.bundle.scp.css
+D:\collage-events\update-collage\obj\Debug\net8.0\staticwebassets.build.json
+D:\collage-events\update-collage\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\staticwebassets.development.json
+D:\collage-events\update-collage\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\collage-events\update-collage\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.csproj.Up2Date
+D:\collage-events\update-collage\obj\Debug\net8.0\collage.genruntimeconfig.cache
+D:\collage-events\update-collage\obj\Debug\net8.0\ref\collage.dll
+E:\projects\update-collage\bin\Debug\net8.0\appsettings.Development.json
+E:\projects\update-collage\bin\Debug\net8.0\appsettings.json
+E:\projects\update-collage\bin\Debug\net8.0\package-lock.json
+E:\projects\update-collage\bin\Debug\net8.0\package.json
+E:\projects\update-collage\bin\Debug\net8.0\collage.staticwebassets.endpoints.json
+E:\projects\update-collage\bin\Debug\net8.0\collage.staticwebassets.runtime.json
+E:\projects\update-collage\bin\Debug\net8.0\collage.exe
+E:\projects\update-collage\bin\Debug\net8.0\collage.deps.json
+E:\projects\update-collage\bin\Debug\net8.0\collage.runtimeconfig.json
+E:\projects\update-collage\bin\Debug\net8.0\collage.dll
+E:\projects\update-collage\bin\Debug\net8.0\collage.pdb
+E:\projects\update-collage\bin\Debug\net8.0\Azure.Core.dll
+E:\projects\update-collage\bin\Debug\net8.0\Azure.Identity.dll
+E:\projects\update-collage\bin\Debug\net8.0\Humanizer.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.JsonPatch.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.CodeAnalysis.Workspaces.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.Data.SqlClient.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Design.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.Identity.Client.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
+E:\projects\update-collage\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+E:\projects\update-collage\bin\Debug\net8.0\Mono.TextTemplating.dll
+E:\projects\update-collage\bin\Debug\net8.0\Newtonsoft.Json.dll
+E:\projects\update-collage\bin\Debug\net8.0\Newtonsoft.Json.Bson.dll
+E:\projects\update-collage\bin\Debug\net8.0\QRCoder.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.CodeDom.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Composition.AttributedModel.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Composition.Convention.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Composition.Hosting.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Composition.Runtime.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Composition.TypedParts.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Drawing.Common.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Private.Windows.Core.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Memory.Data.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Runtime.Caching.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Security.Permissions.dll
+E:\projects\update-collage\bin\Debug\net8.0\System.Windows.Extensions.dll
+E:\projects\update-collage\bin\Debug\net8.0\zxing.dll
+E:\projects\update-collage\bin\Debug\net8.0\ZXing.Windows.Compatibility.dll
+E:\projects\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+E:\projects\update-collage\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+E:\projects\update-collage\obj\Debug\net8.0\collage.csproj.AssemblyReference.cache
+E:\projects\update-collage\obj\Debug\net8.0\rpswa.dswa.cache.json
+E:\projects\update-collage\obj\Debug\net8.0\collage.GeneratedMSBuildEditorConfig.editorconfig
+E:\projects\update-collage\obj\Debug\net8.0\collage.AssemblyInfoInputs.cache
+E:\projects\update-collage\obj\Debug\net8.0\collage.AssemblyInfo.cs
+E:\projects\update-collage\obj\Debug\net8.0\collage.csproj.CoreCompileInputs.cache
+E:\projects\update-collage\obj\Debug\net8.0\collage.MvcApplicationPartsAssemblyInfo.cache
+E:\projects\update-collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cache
+E:\projects\update-collage\obj\Debug\net8.0\collage.RazorAssemblyInfo.cs
+E:\projects\update-collage\obj\Debug\net8.0\rjimswa.dswa.cache.json
+E:\projects\update-collage\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+E:\projects\update-collage\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+E:\projects\update-collage\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\projects\update-collage\obj\Debug\net8.0\scopedcss\bundle\collage.styles.css
+E:\projects\update-collage\obj\Debug\net8.0\scopedcss\projectbundle\collage.bundle.scp.css
+E:\projects\update-collage\obj\Debug\net8.0\staticwebassets.build.json
+E:\projects\update-collage\obj\Debug\net8.0\staticwebassets.build.json.cache
+E:\projects\update-collage\obj\Debug\net8.0\staticwebassets.development.json
+E:\projects\update-collage\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+E:\projects\update-collage\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+E:\projects\update-collage\obj\Debug\net8.0\collage.csproj.Up2Date
+E:\projects\update-collage\obj\Debug\net8.0\collage.dll
+E:\projects\update-collage\obj\Debug\net8.0\refint\collage.dll
+E:\projects\update-collage\obj\Debug\net8.0\collage.pdb
+E:\projects\update-collage\obj\Debug\net8.0\collage.genruntimeconfig.cache
+E:\projects\update-collage\obj\Debug\net8.0\ref\collage.dll

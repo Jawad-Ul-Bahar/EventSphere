@@ -1,0 +1,283 @@
+@model collage.Controllers.OrganizerFeedbackViewModel
+@{
+    ViewData["Title"] = "My Events Feedback";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/Organization">Organization</a></li>
+                        <li class="breadcrumb-item active">Event Feedback</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">My Events Feedback</h4>
+                <p class="text-muted">View feedback for events you have organized</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.TotalEvents</h3>
+                            <p class="mb-0">My Events</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-calendar-event fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.TotalFeedbacks</h3>
+                            <p class="mb-0">Total Reviews</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-chat-dots fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.OverallAverageRating.ToString("F1")</h3>
+                            <p class="mb-0">Overall Rating</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-star-fill fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">@Model.EventFeedbackGroups.Count</h3>
+                            <p class="mb-0">Events with Reviews</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="bi bi-graph-up fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.EventFeedbackGroups.Any())
+    {
+        <!-- Events with Feedback -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Events with Feedback</h5>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var eventGroup in Model.EventFeedbackGroups)
+                        {
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-8">
+                                            <h6 class="mb-1">@eventGroup.Event.Title</h6>
+                                            <small class="text-muted">
+                                                <i class="bi bi-calendar me-1"></i>@eventGroup.Event.Date.ToString("MMMM dd, yyyy")
+                                                <i class="bi bi-clock ms-3 me-1"></i>@eventGroup.Event.Time.ToString("HH:mm")
+                                                <i class="bi bi-geo-alt ms-3 me-1"></i>@eventGroup.Event.Venue
+                                            </small>
+                                        </div>
+                                        <div class="col-md-4 text-end">
+                                            <div class="text-warning mb-1">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    <i class="bi bi-star @(i <= eventGroup.AverageRating ? "fill" : "")"></i>
+                                                }
+                                            </div>
+                                            <small class="text-muted">@eventGroup.AverageRating.ToString("F1")/5 (@eventGroup.TotalFeedbacks reviews)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        @foreach (var feedback in eventGroup.Feedbacks.Take(3))
+                                        {
+                                            <div class="col-md-4 mb-3">
+                                                <div class="border rounded p-3">
+                                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                                        <div>
+                                                            <strong>@(feedback.IsAnonymous ? "Anonymous" : feedback.Student.FullName)</strong>
+                                                            <br>
+                                                            <small class="text-muted">@feedback.SubmittedOn.ToString("MMM dd, yyyy")</small>
+                                                        </div>
+                                                        <div class="text-warning">
+                                                            @for (int i = 1; i <= 5; i++)
+                                                            {
+                                                                <i class="bi bi-star @(i <= feedback.Rating ? "fill" : "")"></i>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    @if (!string.IsNullOrEmpty(feedback.Comments))
+                                                    {
+                                                        <p class="small mb-2">@(feedback.Comments.Length > 100 ? feedback.Comments.Substring(0, 100) + "..." : feedback.Comments)</p>
+                                                    }
+                                                    
+                                                    <!-- Detailed Ratings -->
+                                                    @if (feedback.VenueRating.HasValue || feedback.CoordinationRating.HasValue || 
+                                                         feedback.TechnicalRating.HasValue || feedback.HospitalityRating.HasValue)
+                                                    {
+                                                        <div class="mt-2">
+                                                            <small class="text-muted">Details:</small>
+                                                            <div class="row">
+                                                                @if (feedback.VenueRating.HasValue)
+                                                                {
+                                                                    <div class="col-6">
+                                                                        <small>Venue: @feedback.VenueRating/5</small>
+                                                                    </div>
+                                                                }
+                                                                @if (feedback.CoordinationRating.HasValue)
+                                                                {
+                                                                    <div class="col-6">
+                                                                        <small>Coordination: @feedback.CoordinationRating/5</small>
+                                                                    </div>
+                                                                }
+                                                                @if (feedback.TechnicalRating.HasValue)
+                                                                {
+                                                                    <div class="col-6">
+                                                                        <small>Technical: @feedback.TechnicalRating/5</small>
+                                                                    </div>
+                                                                }
+                                                                @if (feedback.HospitalityRating.HasValue)
+                                                                {
+                                                                    <div class="col-6">
+                                                                        <small>Hospitality: @feedback.HospitalityRating/5</small>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    
+                                    @if (eventGroup.TotalFeedbacks > 3)
+                                    {
+                                        <div class="text-center mt-3">
+                                            <a asp-controller="Feedback" asp-action="EventFeedback" asp-route-eventId="@eventGroup.Event.EventId" 
+                                               class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-eye me-2"></i>View All @eventGroup.TotalFeedbacks Reviews
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- No Feedback Message -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-chat-dots text-muted fa-3x mb-3"></i>
+                        <h5 class="text-muted">No feedback yet</h5>
+                        <p class="text-muted">Your events don't have any feedback yet. Encourage participants to share their experience!</p>
+                        <a href="/Organization/Events" class="btn btn-primary">
+                            <i class="bi bi-calendar-event me-2"></i>View My Events
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Events without Feedback -->
+    @{
+        var eventsWithoutFeedback = Model.MyEvents.Where(e => !Model.EventFeedbackGroups.Any(efg => efg.Event.EventId == e.EventId)).ToList();
+    }
+    @if (eventsWithoutFeedback.Any())
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Events without Feedback</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Date</th>
+                                        <th>Venue</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var eventItem in eventsWithoutFeedback)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@eventItem.Title</strong>
+                                                <br>
+                                                <small class="text-muted">@eventItem.Category</small>
+                                            </td>
+                                            <td>
+                                                @eventItem.Date.ToString("MMM dd, yyyy")
+                                                <br>
+                                                <small class="text-muted">@eventItem.Time.ToString("HH:mm")</small>
+                                            </td>
+                                            <td>@eventItem.Venue</td>
+                                            <td>
+                                                @if (eventItem.IsApproved)
+                                                {
+                                                    <span class="badge bg-success">Approved</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">Pending</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a href="/Events/Details/@eventItem.EventId" class="btn btn-outline-primary btn-sm">
+                                                    <i class="bi bi-eye me-1"></i>View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

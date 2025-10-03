@@ -1,0 +1,179 @@
+@model List<collage.Models.Event>
+@{
+    ViewData["Title"] = "Events";
+}
+<div class="w-100" style="background-color: black; height: 85px;"></div>
+
+<div class="container">
+
+    <!-- Filters Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="filter-card">
+                <div class="filter-content">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select name="category" id="category" class="form-select">
+                                <option value="">All Categories</option>
+                                @foreach (var category in ViewBag.Categories)
+                                {
+                                    <option value="@category" selected="@(ViewContext.HttpContext.Request.Query["category"] == category)">@category</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="search" class="form-label">Search</label>
+                            <input type="text" name="search" id="search" class="form-control" placeholder="Search events..." value="@ViewContext.HttpContext.Request.Query["search"]" />
+                        </div>
+                        <div class="col-md-2">
+                            <label for="startDate" class="form-label">From Date</label>
+                            <input type="date" name="startDate" id="startDate" class="form-control" value="@ViewContext.HttpContext.Request.Query["startDate"]" />
+                        </div>
+                        <div class="col-md-2">
+                            <label for="endDate" class="form-label">To Date</label>
+                            <input type="date" name="endDate" id="endDate" class="form-control" value="@ViewContext.HttpContext.Request.Query["endDate"]" />
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search me-2"></i>Filter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Grid -->
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var eventItem in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(eventItem.ImageUrl) || !string.IsNullOrEmpty(eventItem.BannerImage))
+                        {
+                            <div class="event-image">
+                                <img src="@(eventItem.ImageUrl ?? eventItem.BannerImage)" alt="@eventItem.Title" class="card-img-top" style="height: 200px; object-fit: cover;">
+                                <div class="event-category-overlay">
+                                    <span class="badge bg-primary fs-6">@eventItem.Category</span>
+                                    @if (eventItem.IsFree)
+                                    {
+                                        <span class="badge bg-success ms-2">FREE</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning ms-2">PAID</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <div class="card-body">
+                            @if (string.IsNullOrEmpty(eventItem.ImageUrl) && string.IsNullOrEmpty(eventItem.BannerImage))
+                            {
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <span class="badge bg-primary fs-6">@eventItem.Category</span>
+                                        @if (eventItem.IsFree)
+                                        {
+                                            <span class="badge bg-success ms-2">FREE</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning ms-2">PAID</span>
+                                        }
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-primary">@eventItem.Date.ToString("MMM dd")</div>
+                                        <small class="text-muted">@eventItem.Time.ToString(@"hh\:mm")</small>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex justify-content-end mb-3">
+                                    <div class="text-end">
+                                        <div class="fw-bold text-primary">@eventItem.Date.ToString("MMM dd")</div>
+                                        <small class="text-muted">@eventItem.Time.ToString(@"hh\:mm")</small>
+                                    </div>
+                                </div>
+                            }
+
+                            <h5 class="card-title mb-3">@eventItem.Title</h5>
+                            <p class="card-text text-muted mb-3">
+                                @(eventItem.Description.Length > 120 ? eventItem.Description.Substring(0, 120) + "..." : eventItem.Description)
+                            </p>
+
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-geo-alt text-muted me-2"></i>
+                                    <span class="text-muted">@eventItem.Venue</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-person text-muted me-2"></i>
+                                    <span class="text-muted">@eventItem.Organizer.FullName</span>
+                                </div>
+                                @if (eventItem.EventSeating != null)
+                                {
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-people text-muted me-2"></i>
+                                        <span class="text-muted">
+                                            @eventItem.EventSeating.SeatsBooked / @eventItem.EventSeating.TotalSeats participants
+                                        </span>
+                                    </div>
+                                }
+                                @if (!eventItem.IsFree)
+                                {
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-currency-rupee text-muted me-2"></i>
+                                        <span class="text-muted">
+                                            @if (eventItem.RegistrationFee.HasValue && eventItem.RegistrationFee > 0)
+                                            {
+                                                <span>PKR @eventItem.RegistrationFee.Value.ToString("0.00")</span>
+                                            }
+                                            @if (eventItem.CertificateFee.HasValue && eventItem.CertificateFee > 0)
+                                            {
+                                                <span> + PKR @eventItem.CertificateFee.Value.ToString("0.00") cert</span>
+                                            }
+                                        </span>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="d-grid">
+                                <a asp-action="Details" asp-route-id="@eventItem.EventId" class="btn btn-outline-primary">
+                                    <i class="bi bi-eye me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No events found</h3>
+            <p class="text-muted">Try adjusting your filters or check back later for new events.</p>
+            @if (User.IsInRole("Organizer") || User.IsInRole("Admin"))
+            {
+                <a asp-action="Create" class="btn btn-primary mt-3">
+                    <i class="bi bi-plus me-2"></i>Create New Event
+                </a>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-submit form when category changes
+        document.getElementById('category').addEventListener('change', function() {
+            this.form.submit();
+        });
+    </script>
+}

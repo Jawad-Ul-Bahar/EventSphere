@@ -1,0 +1,80 @@
+@model List<collage.Models.Announcement>
+@{
+    ViewData["Title"] = "System Announcements";
+    Layout = "_OrganizationLayout";
+}
+
+<!-- Announcements Management -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3><i class="bi bi-megaphone me-2"></i>System Announcements</h3>
+        <a asp-action="CreateAnnouncement" class="btn btn-primary">
+            <i class="bi bi-plus me-2"></i>Create Announcement
+        </a>
+    </div>
+    <div class="admin-card-body">
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var announcement in Model)
+            {
+                <div class="col-lg-6 mb-4">
+                    <div class="card @(announcement.Priority == 3 ? "border-danger" : announcement.Priority == 2 ? "border-warning" : "border-primary")">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@announcement.Title</h5>
+                            <div>
+                                @if (announcement.Priority == 3)
+                                {
+                                    <span class="badge bg-danger">Urgent</span>
+                                }
+                                else if (announcement.Priority == 2)
+                                {
+                                    <span class="badge bg-warning">High</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary">Normal</span>
+                                }
+                                @if (announcement.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">@announcement.Message</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-user me-1"></i>@(announcement.Creator?.FullName ?? "System")
+                                    <i class="fas fa-calendar ms-2 me-1"></i>@announcement.CreatedAt.ToString("MMM dd, yyyy")
+                                </small>
+                                @if (!string.IsNullOrEmpty(announcement.ActionUrl))
+                                {
+                                    <a href="@announcement.ActionUrl" class="btn btn-sm btn-outline-primary">
+                                        @(announcement.ActionText ?? "View Details")
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-bullhorn text-muted" style="font-size: 4rem;"></i>
+            <h3 class="text-muted mt-3">No announcements</h3>
+            <p class="text-muted">Create your first system announcement to keep users informed.</p>
+            <a asp-action="CreateAnnouncement" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Create Announcement
+            </a>
+        </div>
+    }
+</div>

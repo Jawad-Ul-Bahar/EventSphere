@@ -1,0 +1,113 @@
+@model collage.Models.User
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-edit text-primary me-2"></i>Edit Profile
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdateProfile" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label">Full Name</label>
+                                <input asp-for="FullName" class="form-control" />
+                                <span asp-validation-for="FullName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input asp-for="Email" class="form-control" readonly />
+                                <small class="form-text text-muted">Email cannot be changed</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Mobile" class="form-label">Mobile Number</label>
+                                <input asp-for="Mobile" class="form-control" />
+                                <span asp-validation-for="Mobile" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Department" class="form-label">Department</label>
+                                <input asp-for="Department" class="form-control" />
+                                <span asp-validation-for="Department" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="EnrollmentNo" class="form-label">Enrollment Number</label>
+                                <input asp-for="EnrollmentNo" class="form-control" />
+                                <span asp-validation-for="EnrollmentNo" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Account Created</label>
+                                <input value="@Model.CreatedAt.ToString("MMM dd, yyyy")" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle text-info me-2"></i>Account Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-user-circle text-primary" style="font-size: 4rem;"></i>
+                        <h5 class="mt-2">@Model.FullName</h5>
+                        <p class="text-muted">@Model.Email</p>
+                    </div>
+                    <hr>
+                    <div class="mb-2">
+                        <strong>Role:</strong> 
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <span class="badge bg-danger">Administrator</span>
+                        }
+                        else if (User.IsInRole("Organizer"))
+                        {
+                            <span class="badge bg-warning">Organizer</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Participant</span>
+                        }
+                    </div>
+                    <div class="mb-2">
+                        <strong>Department:</strong> @(Model.Department ?? "Not specified")
+                    </div>
+                    <div class="mb-2">
+                        <strong>Enrollment No:</strong> @(Model.EnrollmentNo ?? "Not specified")
+                    </div>
+                    <div class="mb-2">
+                        <strong>Mobile:</strong> @(Model.Mobile ?? "Not specified")
+                    </div>
+                    <div class="mb-0">
+                        <strong>Member Since:</strong> @Model.CreatedAt.ToString("MMM dd, yyyy")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "collage", "collage.csproj", "{D9E8DA4A-1285-4D7E-BE8B-C2243F4A72CF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D9E8DA4A-1285-4D7E-BE8B-C2243F4A72CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9E8DA4A-1285-4D7E-BE8B-C2243F4A72CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9E8DA4A-1285-4D7E-BE8B-C2243F4A72CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9E8DA4A-1285-4D7E-BE8B-C2243F4A72CF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {14FF2A14-2C4F-4A5C-98C5-5F6B765ABD03}
+	EndGlobalSection
+EndGlobal
