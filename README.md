@@ -8,7 +8,7 @@ EventSphere is a full-stack ASP.NET Core MVC application for college events: stu
 
 ## Demo
 
-- **Video walkthrough:** [eventsphere-demo.mp4](eventsphere-demo.mp4) — slow, feature-by-feature recording of the running app (discovery, assistant, registration, admin).
+- **Video walkthrough:** [eventsphere-demo-v2.mp4](eventsphere-demo-v2.mp4) — slow, feature-by-feature recording of the running app (discovery, assistant, registration, admin).
 - Screenshots: [home](screenshots/01-home.png) · [event discovery](screenshots/02-events.png) · [assistant](screenshots/03-assistant.png) · [event details](screenshots/04-event-details.png) · [my events](screenshots/05-my-events.png) · [admin](screenshots/06-admin.png)
 
 ## Features
