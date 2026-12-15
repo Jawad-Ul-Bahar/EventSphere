@@ -4,12 +4,12 @@
 
 EventSphere is a full-stack ASP.NET Core MVC application for college events: students discover and register for events, organizers manage events and QR attendance, and administrators moderate users, events, feedback, media and certificates. An **EventSphere Assistant** widget answers visitor questions from live event data (upcoming, free, category and topic search, plus registration guidance) with no paid AI API and no API key.
 
-![EventSphere home](docs/screenshots/01-home.png)
+![EventSphere home](screenshots/01-home.png)
 
 ## Demo
 
-- **Video walkthrough:** [docs/eventsphere-demo.mp4](docs/eventsphere-demo.mp4) — slow, feature-by-feature recording of the running app (discovery, assistant, registration, admin).
-- Screenshots: [home](docs/screenshots/01-home.png) · [event discovery](docs/screenshots/02-events.png) · [assistant](docs/screenshots/03-assistant.png) · [event details](docs/screenshots/04-event-details.png) · [my events](docs/screenshots/05-my-events.png) · [admin](docs/screenshots/06-admin.png)
+- **Video walkthrough:** [eventsphere-demo.mp4](eventsphere-demo.mp4) — slow, feature-by-feature recording of the running app (discovery, assistant, registration, admin).
+- Screenshots: [home](screenshots/01-home.png) · [event discovery](screenshots/02-events.png) · [assistant](screenshots/03-assistant.png) · [event details](screenshots/04-event-details.png) · [my events](screenshots/05-my-events.png) · [admin](screenshots/06-admin.png)
 
 ## Features
 
