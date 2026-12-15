@@ -2,24 +2,17 @@
 @{
     ViewData["Title"] = "Home";
 }
-<section class="video-section" style="position: relative; overflow: hidden; height: 110vh;">
-    <!-- YouTube Background Video -->
-    <iframe src="https://www.youtube.com/embed/1xgAjvRrLXM?autoplay=1&mute=1&loop=1&playlist=1xgAjvRrLXM&controls=0&showinfo=0&modestbranding=1&playsinline=1"
-            frameborder="0"
-            allow="autoplay; fullscreen"
-            allowfullscreen
-            style="position: absolute; top: 0; left: 0; width: 100%; height: 110vh; object-fit: cover; z-index: 0;">
-    </iframe>
-
-    <!-- Overlay Content -->
-    <div class="video-overlay" style="position: relative; z-index: 1;">
+<section class="video-section" style="position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:center;background:radial-gradient(900px 520px at 85% 15%,rgba(124,58,237,.55),transparent 60%),radial-gradient(700px 480px at 8% 90%,rgba(37,99,235,.5),transparent 60%),linear-gradient(135deg,#111827 0%,#1e1b4b 55%,#312e81 100%);">
+    <div class="video-overlay" style="position:relative;z-index:1;width:100%;padding:9rem 0 6rem;">
         <div class="container">
-            <div class="row align-items-center h-100">
-                <div class="col-lg-6">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
                     <div class="video-content" data-aos="fade-right" data-aos-delay="200">
-                        <h1 class="video-title" style="color: white">Welcome to EventSphere</h1>
-                        <p class="video-subtitle">Your Gateway to College Events and Activities</p>
-                        <div class="video-buttons">
+                        <span class="badge rounded-pill" style="background:rgba(255,255,255,.14);color:#e0e7ff;padding:.55rem 1rem;font-size:.9rem;">College events, registrations and QR attendance</span>
+                        <h1 class="video-title" style="color:white;font-size:3.6rem;font-weight:800;margin:1.2rem 0 1rem;">Welcome to EventSphere</h1>
+                        <p class="video-subtitle" style="color:#c7d2fe;font-size:1.3rem;">Your Gateway to College Events and Activities</p>
+                        <p style="color:#e5e7eb;max-width:34rem;">Discover upcoming events, ask the EventSphere Assistant, register in one click and check in with your QR code.</p>
+                        <div class="video-buttons" style="margin-top:1.6rem;">
                             <a href="@Url.Action("Index", "Events")" class="btn btn-primary btn-lg me-3">Explore Events</a>
                             <a href="@Url.Action("Register", "Account")" class="btn btn-outline-light btn-lg">Join Now</a>
                         </div>
@@ -41,7 +34,7 @@
                 <div class="col-lg-7" data-aos="zoom-out" data-aos-delay="100">
                     <div class="hero-content">
                         <h1>EventSphere: Your Gateway to College Events</h1>
-                        <p>Connect with your college community, discover exciting events, and never miss out on opportunities that matter to you. Join thousands of students in making the most of your college experience.</p>
+                        <p>Connect with your college community, discover exciting events, and never miss out on opportunities that matter to you. Register in minutes and make the most of your college experience.</p>
                         <div class="cta-buttons">
                             <a asp-controller="Events" asp-action="Index" class="btn-primary">Browse Events</a>
                                 @if (User.Identity?.IsAuthenticated != true)

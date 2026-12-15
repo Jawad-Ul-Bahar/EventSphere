@@ -16,9 +16,18 @@ namespace collage
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            // Add Entity Framework
+            // Add Entity Framework. SQLite is the zero-setup default for local runs;
+            // set DatabaseProvider=SqlServer plus a connection string to use SQL Server.
+            var databaseProvider = builder.Configuration["DatabaseProvider"] ?? "Sqlite";
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                ?? "Data Source=eventsphere.db";
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            {
+                if (string.Equals(databaseProvider, "SqlServer", StringComparison.OrdinalIgnoreCase))
+                    options.UseSqlServer(connectionString);
+                else
+                    options.UseSqlite(connectionString);
+            });
 
             // Add Identity services
             builder.Services.AddIdentity<User, Role>(options =>
@@ -57,6 +66,7 @@ namespace collage
 
             // Add Email service
             builder.Services.AddScoped<IEmailService, EmailService>();
+            builder.Services.AddScoped<EventAssistantService>();
 
             // Add SignalR for real-time notifications
             builder.Services.AddSignalR();
@@ -98,8 +108,12 @@ namespace collage
                 // Ensure database is created
                 context.Database.EnsureCreated();
 
-                // Seed roles and admin user
-                SeedData.Initialize(context, userManager, roleManager).Wait();
+                // Seed demo roles, accounts and events in Development only,
+                // so a production database never gets known demo passwords.
+                if (app.Environment.IsDevelopment())
+                {
+                    SeedData.Initialize(context, userManager, roleManager).Wait();
+                }
             }
 
             app.Run();

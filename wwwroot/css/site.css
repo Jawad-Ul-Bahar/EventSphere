@@ -798,3 +798,7 @@
         font-size: 1.8rem;
     }
 }
+/* EventSphere polish: keep the fixed header readable on light pages too */
+#header { background: rgba(17, 24, 39, .97) !important; box-shadow: 0 4px 24px rgba(15, 23, 42, .25); }
+#header .sitename, #header .navmenu a { color: #f8fafc; }
+#header .navmenu a:hover, #header .navmenu a.nav-active { color: #93c5fd; }

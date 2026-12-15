@@ -102,7 +102,7 @@ namespace collage.Data
                 {
                     new Event
                     {
-                        Title = "TechFest 2024",
+                        Title = "TechFest",
                         Description = "Annual technical festival featuring coding competitions, hackathons, and tech talks.",
                         Category = "Technical",
                         Date = DateTime.Now.AddDays(30),
@@ -138,6 +138,52 @@ namespace collage.Data
                         Venue = "Computer Lab 1",
                         OrganizerId = organizerUser.Id,
                         MaxParticipants = 50,
+                        IsFree = false,
+                        RegistrationFee = 500,
+                        IsApproved = true,
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow
+                    },
+                    new Event
+                    {
+                        Title = "Career Fair and Internship Expo",
+                        Description = "Meet employers, explore internships and get your CV reviewed by industry mentors.",
+                        Category = "Career",
+                        Date = DateTime.Now.AddDays(21),
+                        Time = new TimeSpan(10, 0, 0),
+                        Venue = "Main Hall",
+                        OrganizerId = organizerUser.Id,
+                        MaxParticipants = 300,
+                        IsApproved = true,
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow
+                    },
+                    new Event
+                    {
+                        Title = "Inter-Department Sports Day",
+                        Description = "Cricket, futsal, table tennis and athletics between departments. Register your team early.",
+                        Category = "Sports",
+                        Date = DateTime.Now.AddDays(38),
+                        Time = new TimeSpan(8, 30, 0),
+                        Venue = "College Ground",
+                        OrganizerId = organizerUser.Id,
+                        MaxParticipants = 400,
+                        IsApproved = true,
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow
+                    },
+                    new Event
+                    {
+                        Title = "Python and AI Automation Bootcamp",
+                        Description = "A practical bootcamp on Python scripting, workflow automation and building small AI assistants.",
+                        Category = "Workshop",
+                        Date = DateTime.Now.AddDays(9),
+                        Time = new TimeSpan(11, 0, 0),
+                        Venue = "Computer Lab 2",
+                        OrganizerId = organizerUser.Id,
+                        MaxParticipants = 60,
+                        IsFree = false,
+                        RegistrationFee = 1000,
                         IsApproved = true,
                         IsActive = true,
                         CreatedAt = DateTime.UtcNow
@@ -237,7 +283,7 @@ namespace collage.Data
                     new UserNotification
                     {
                         Title = "New Event Available",
-                        Message = "TechFest 2024 is now open for registration. Don't miss out on this exciting technical festival!",
+                        Message = "TechFest is now open for registration. Don't miss out on this exciting technical festival!",
                         Type = "event",
                         TargetType = "all",
                         Priority = 2,

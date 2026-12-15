@@ -1,0 +1,39 @@
+# .NET build output
+bin/
+obj/
+out/
+[Bb]uild/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / IDE
+.vs/
+.idea/
+*.DotSettings.user
+
+# Node
+node_modules/
+
+# Local databases and runtime data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+wwwroot/uploads/photos/*
+!wwwroot/uploads/photos/.gitkeep
+wwwroot/certificates/*
+!wwwroot/certificates/.gitkeep
+
+# Secrets and local configuration (use environment variables or user-secrets)
+appsettings.Local.json
+.env
+*.pfx
+*.key
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

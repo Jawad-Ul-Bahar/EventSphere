@@ -22,6 +22,7 @@
 
     <link href="~/assets/css/main-niceschool.css" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/assistant.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="index-page">
@@ -310,6 +311,7 @@
 
         <div class="container copyright text-center mt-4">
             <p>© <span>Copyright</span> <strong class="px-1 sitename">EventSphere</strong> <span>All Rights Reserved</span></p>
+            <div class="credits">Jawad Ul Bahar | Full-Stack AI Developer | Python • React • AI Automation | SQL &amp; MongoDB</div>
             <div class="credits">
                 Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
             </div>
@@ -317,6 +319,25 @@
 
     </footer>
     
+    
+    <!-- EventSphere Assistant -->
+    <button type="button" id="esAssistantBtn" class="es-assistant-btn" aria-haspopup="dialog">
+        <i class="bi bi-stars" aria-hidden="true"></i> Ask EventSphere
+    </button>
+    <section id="esAssistantPanel" class="es-assistant-panel" role="dialog" aria-label="EventSphere Assistant">
+        <div class="es-assistant-head">
+            <h2>EventSphere Assistant</h2>
+            <p>Answers from live event data. No account needed to ask.</p>
+            <button type="button" id="esAssistantClose" class="es-assistant-close" aria-label="Close assistant">&times;</button>
+        </div>
+        <div id="esAssistantBody" class="es-assistant-body" aria-live="polite"></div>
+        <form id="esAssistantForm" class="es-assistant-form">
+            @Html.AntiForgeryToken()
+            <input id="esAssistantInput" type="text" maxlength="300" placeholder="Ask about events, fees, registration..." aria-label="Ask the EventSphere Assistant" autocomplete="off" />
+            <button type="submit">Ask</button>
+        </form>
+    </section>
+
     <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
     <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -330,6 +351,7 @@
 
     <script src="~/assets/js/main-niceschool.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/assistant.js" asp-append-version="true"></script>
     
     <script src="https://unpkg.com/@@microsoft/signalr@7.0.0/dist/browser/signalr.js"></script>
     
